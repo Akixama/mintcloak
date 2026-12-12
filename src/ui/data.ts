@@ -57,7 +57,7 @@ export function sampleLaunches(now = Date.now()): Launch[] {
   // Anchor to the current hour so ages read naturally but stay stable between refreshes.
   const anchor = Math.floor(now / 3_600_000) * 3_600_000;
   return seeds.map(([name, symbol, description, progress], index) => {
-    const random = rng(hashSeed(`noxmint-sample-${symbol}`));
+    const random = rng(hashSeed(`noxxmint-sample-${symbol}`));
     const ageHours = index === seeds.length - 1 ? 0.3 : 0.6 + Math.pow(random(), 1.6) * 70;
     const createdAt = anchor - ageHours * 3_600_000;
     const raised = progress * graduationSol('pump');
@@ -74,7 +74,7 @@ export function sampleLaunches(now = Date.now()): Launch[] {
 }
 
 /**
- * Noxmint curves (scripts/curve-preset.mjs) are single constant-product segments. 'pump' sells
+ * Noxxmint curves (scripts/curve-preset.mjs) are single constant-product segments. 'pump' sells
  * 800M of the 1B supply for 85 SOL, so market cap runs from about 26.6 SOL to 425 SOL, the sizes
  * pump.fun-style launchpads use. 'small' is the earlier 10 SOL devnet curve (4.4 to 40 SOL).
  * From the graduation threshold Q and the supply share p left for DAMM v2, the virtual SOL is

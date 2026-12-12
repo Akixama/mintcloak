@@ -26,7 +26,7 @@ export const CURVES = {
 };
 
 /** Fixed-fee, fixed-supply devnet curve. Partner/creator LP is permanently locked. */
-export function buildNoxmintCurve(feePercent, curve = 'pump') {
+export function buildNoxxmintCurve(feePercent, curve = 'pump') {
   if (!FEE_TIERS.includes(feePercent)) throw new RangeError('Unsupported fee tier');
   const shape = CURVES[curve];
   if (!shape) throw new RangeError('Unknown curve');
@@ -87,7 +87,7 @@ export function buildNoxmintCurve(feePercent, curve = 'pump') {
 
 if (process.argv[1]?.endsWith('curve-preset.mjs')) {
   for (const curve of Object.keys(CURVES)) for (const fee of FEE_TIERS) {
-    const config = buildNoxmintCurve(fee, curve);
+    const config = buildNoxxmintCurve(fee, curve);
     console.log(`${curve} ${fee}%: threshold ${config.migrationQuoteThreshold.toString()} lamports, sqrtPrice ${config.curve[0].sqrtPrice.toString()}, liquidity ${config.curve[0].liquidity.toString()}, fee numerator ${config.poolFees.baseFee.cliffFeeNumerator.toString()}, migrated pool ${config.migratedPoolFee.poolFeeBps} bps, ${config.curve.length} curve points`);
   }
 }

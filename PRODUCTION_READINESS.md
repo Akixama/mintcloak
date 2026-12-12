@@ -1,6 +1,6 @@
-# Pre-mainnet gate
+# Production readiness record
 
-Noxmint is a devnet build. No mainnet launch, trade, or private holding flow is enabled.
+The production site currently serves a Solana mainnet interface. This record began as a pre-mainnet checklist and its devnet test evidence remains historical. Browser-wallet paths and private holding claims still need independent production verification.
 
 ## Implemented locally
 
@@ -10,7 +10,7 @@ Noxmint is a devnet build. No mainnet launch, trade, or private holding flow is 
 - Wallet-signed devnet pool creation and devnet swap paths. The swap path quotes the live pool, enforces 0.1–5% slippage, checks quote age, rechecks the price before signature, simulates, confirms, and exposes the signature.
 - CI runs clean installation, exact-amount tests, and a production build.
 - The 2%, 3%, and 4% fee configs are deployed on Solana devnet. Their addresses are in `public/devnet-configs.json`, and `npm run check:config` verified each on-chain account after deployment.
-- New devnet configs allocate 80% of non-protocol trading fees to the creator and 20% to Noxmint. Permanently locked graduated LP positions use the same 80/20 allocation. The existing NOXTEST pool remains on its immutable legacy 30/70 config, and both config sets are checked on chain.
+- New devnet configs allocate 80% of non-protocol trading fees to the creator and 20% to Noxxmint. Permanently locked graduated LP positions use the same 80/20 allocation. The existing NOXTEST pool remains on its immutable legacy 30/70 config, and both config sets are checked on chain.
 - The public [NOXTEST metadata Gist](https://gist.github.com/Akixama/766938b017efe30306efe93dc4b63050) was used to create and verify devnet pool `E3Q6k6uCQWNx7WCNQ1b2MM4s7obDXwW9gbSphJSGXtMw` with mint `CaaJd7pMLWFfE1QBYDcGaY5toKSVSE6M33XqaUEYedGW`.
 - Operator-signed [launch](https://solscan.io/tx/3dCuZBmdiLvXomda71nNa5u8W8iAMUP7nKDovu2xQYSSkUTzuuHTS6mjwigZzEhiwsoYtaRQD7ArXfxVfhKePnfY?cluster=devnet), [buy](https://solscan.io/tx/4hGCGUAEZco9BBgiVWm6pwbSS4tyXbKpwjtMZyCa5UPZb35VVoavVYJQceCmqf7W1eXCQeC4HL36t9SHX9tbaD6M?cluster=devnet), and [sell](https://solscan.io/tx/q9HsUxMSGiqcwYV878ha9MiGZzk1XRK6g7YFRCX8JANuhiVmuSCHALgMhdVGty2aBwzKKaJDxmM252v5z9pn4VJ?cluster=devnet) were simulated, confirmed, and checked against token balances. The browser market displays the name and ticker from the on-chain metadata account and produced a live buy quote.
 - Creator and partner fee claims were simulated, confirmed, and checked against the on-chain claimed accounting. The [graduation buy](https://solscan.io/tx/5kb6UmD6A2n6g5FPb8r7JcR5KPYg22zme4rJCmPfPTgrF4Cux5mLAVYeU1yHehjzns9WhgVA5hxDx6ykHvRNffYm?cluster=devnet) took the quote reserve to 10,000,000,001 lamports. The [DAMM v2 migration](https://solscan.io/tx/Yh99RCCH3beYGR2iHqhhjUpk48BCYCFosAKwEbJ2S5UaDSwSdREaULXE7TcBirK5hRpn3eEC1Bm4PPSpwBfcuos?cluster=devnet) was simulated, confirmed, and verified against the new pool account `4qHMb71u5BkBGVhvxj4BuMiQfJmmGs9bdPZFMJuVs65B`.
@@ -18,7 +18,7 @@ Noxmint is a devnet build. No mainnet launch, trade, or private holding flow is 
 - A public Vercel Blob store hosts wallet-signed token images and metadata. The devnet index persists its scan database and JSON snapshot in Blob, with a secret-protected daily refresh and API read path. A server-side Helius RPC proxy hides the devnet API key from the browser bundle.
 - Privacy Rings registration, deposit, private transfer and withdrawal are wired into the Portfolio page on devnet and pass the operator smoke test (`npm run smoke:privacy`), including one withdrawal entirely through the site proxies. The browser-wallet signing path (Wallet Standard, version 1 transactions) has not yet been exercised with a real funded wallet.
 
-## Required before a mainnet decision
+## Required for production readiness
 
 1. Execute browser-wallet launch and swap tests with real wallet signatures. The operator-signed launch, swap, fee-claim, and graduation tests do not substitute for browser-wallet coverage.
 2. Increase index frequency beyond the Hobby plan's daily cron and add health checks, reorganization handling, full token pages, and DAMM v2 trading routes. The current Blob index is durable but not a high-volume mainnet data service.

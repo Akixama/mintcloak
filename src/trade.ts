@@ -33,7 +33,7 @@ export async function quoteDevnetTrade(rpcUrl: string, poolAddress: string, conf
   const { client, config } = await verifyConfig(connection, configAddress, fee, creatorFeeShare, curve);
   const poolKey = new PublicKey(poolAddress);
   const pool = await client.state.getPool(poolKey);
-  if (!pool || !pool.poolState.config.equals(new PublicKey(configAddress))) throw new Error('Pool does not belong to the verified Noxmint config.');
+  if (!pool || !pool.poolState.config.equals(new PublicKey(configAddress))) throw new Error('Pool does not belong to the verified Noxxmint config.');
   if (pool.poolState.isMigrated !== 0) throw new Error('This pool has graduated; curve trading has ended.');
   const currentPoint = await getCurrentPoint(connection, config.activationType);
   const quote = client.pool.swapQuote2({
@@ -114,14 +114,14 @@ export async function findGraduatedPool(connection: Connection, mint: PublicKey)
   return { cp, pool: pools[0].publicKey, state: pools[0].account };
 }
 
-/** Quote a swap on the graduated pool. The curve pool must be a verified Noxmint launch that has migrated. */
+/** Quote a swap on the graduated pool. The curve pool must be a verified Noxxmint launch that has migrated. */
 export async function quoteGraduatedTrade(rpcUrl: string, curvePool: string, configAddress: string, fee: LaunchFee, creatorFeeShare: CreatorFeeShare, curve: CurveId, side: TradeSide, inputAmount: string, slippageBps: number): Promise<TradeQuote> {
   if (!Number.isInteger(slippageBps) || slippageBps < 10 || slippageBps > 500) throw new Error('Slippage must be between 0.1% and 5%.');
   const amountIn = parseTokenAmount(inputAmount, side === 'buy' ? 9 : 6);
   const connection = await devnetConnection(rpcUrl);
   const { client } = await verifyConfig(connection, configAddress, fee, creatorFeeShare, curve);
   const dbc = await client.state.getPool(new PublicKey(curvePool));
-  if (!dbc || !dbc.poolState.config.equals(new PublicKey(configAddress))) throw new Error('Pool does not belong to the verified Noxmint config.');
+  if (!dbc || !dbc.poolState.config.equals(new PublicKey(configAddress))) throw new Error('Pool does not belong to the verified Noxxmint config.');
   if (dbc.poolState.isMigrated === 0) throw new Error('This token has not graduated yet.');
   const mint = dbc.poolState.baseMint;
   const { cp, pool, state } = await findGraduatedPool(connection, mint);

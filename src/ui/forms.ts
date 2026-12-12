@@ -25,11 +25,11 @@ export function initLaunchForm() {
     $('receipt-symbol').textContent = `$${symbol || 'TICKER'}`;
     $('receipt-description').textContent = descriptionInput.value.trim() || 'Add a name and a description to see it take shape.';
     $('receipt-fee').textContent = `${fee()}% fee`;
-    const key = `${name}|${symbol}` || 'noxmint';
+    const key = `${name}|${symbol}` || 'noxxmint';
     if (!imageUrl && key !== artKey) {
       artKey = key;
       art.querySelector('svg.art')?.remove();
-      art.insertAdjacentHTML('afterbegin', tokenArt(key === '|' ? 'noxmint-preview' : key));
+      art.insertAdjacentHTML('afterbegin', tokenArt(key === '|' ? 'noxxmint-preview' : key));
     }
   }
   form.addEventListener('input', update);
@@ -111,7 +111,7 @@ export function initWallet(rpcUrl: string) {
       $('wallet-status').textContent = 'Connected';
       $('connect-button').textContent = `${connectedWallet.slice(0, 4)}…${connectedWallet.slice(-4)}`;
       $('wallet-connect-button').textContent = 'Refresh balance';
-      window.dispatchEvent(new CustomEvent('noxmint:wallet', { detail: connectedWallet }));
+      window.dispatchEvent(new CustomEvent('noxxmint:wallet', { detail: connectedWallet }));
       await refreshBalance();
     } catch (error) {
       $('wallet-message').textContent = error instanceof Error ? error.message : 'Connection was cancelled.';
@@ -127,6 +127,6 @@ export function initWallet(rpcUrl: string) {
     $('connect-button').textContent = 'Connect wallet';
     $('wallet-connect-button').textContent = 'Connect wallet';
     $('wallet-message').textContent = 'Wallet disconnected.';
-    window.dispatchEvent(new CustomEvent('noxmint:wallet', { detail: null }));
+    window.dispatchEvent(new CustomEvent('noxxmint:wallet', { detail: null }));
   });
 }

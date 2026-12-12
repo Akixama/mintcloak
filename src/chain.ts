@@ -87,7 +87,7 @@ export async function verifyConfig(connection: Connection, configAddress: string
   if (config.preMigrationTokenSupply.toString() !== EXPECTED_SUPPLY) throw new Error('Unexpected token supply.');
   if (config.postMigrationTokenSupply.toString() !== EXPECTED_SUPPLY) throw new Error('Token supply changes at graduation.');
   if (config.migrationQuoteThreshold.toString() !== expected.threshold) throw new Error('Unexpected graduation threshold.');
-  if (config.curve[0]?.sqrtPrice.toString() !== expected.sqrtPrice || config.curve[0]?.liquidity.toString() !== expected.liquidity) throw new Error('The on-chain curve does not match the Noxmint preset.');
+  if (config.curve[0]?.sqrtPrice.toString() !== expected.sqrtPrice || config.curve[0]?.liquidity.toString() !== expected.liquidity) throw new Error('The on-chain curve does not match the Noxxmint preset.');
   const locked = config.partnerPermanentLockedLiquidityPercentage + config.creatorPermanentLockedLiquidityPercentage;
   if (locked !== 100 || config.partnerLiquidityPercentage !== 0 || config.creatorLiquidityPercentage !== 0 || config.creatorPermanentLockedLiquidityPercentage !== creatorFeeShare || config.partnerPermanentLockedLiquidityPercentage !== 100 - creatorFeeShare) throw new Error('Liquidity lock or split does not match the launch terms.');
   if (!config.quoteMint.equals(new PublicKey('So11111111111111111111111111111111111111112'))) throw new Error('The quote asset is not wrapped SOL.');
@@ -95,7 +95,7 @@ export async function verifyConfig(connection: Connection, configAddress: string
   return { client, config };
 }
 
-/** List only pools under Noxmint configs that pass the receipt checks. */
+/** List only pools under Noxxmint configs that pass the receipt checks. */
 export async function listVerifiedPools(rpcUrl: string, sets: ConfigSets) {
   const connection = await devnetConnection(rpcUrl);
   const pools = [] as Array<{ mint: string; name: string; symbol: string; pool: string; creator: string; config: string; fee: LaunchFee; creatorFeeShare: CreatorFeeShare; curve: CurveId; progress: number; migrated: boolean; uri: string }>;

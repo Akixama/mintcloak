@@ -1,4 +1,4 @@
-// Deploy Noxmint's three curve configs (2%, 3%, 4%) on Solana mainnet.
+// Deploy Noxxmint's three curve configs (2%, 3%, 4%) on Solana mainnet.
 // The deployer key in .local/mainnet-deployer.json only pays rent and network fees; every fee the
 // configs earn goes to --fee-claimer, which should be the owner's own wallet (ideally hardware or multisig).
 //   SOLANA_RPC_URL=<mainnet https RPC> node scripts/setup-mainnet.mjs --fee-claimer=<address>            build + simulate
@@ -8,7 +8,7 @@ import { DynamicBondingCurveClient, FEE_DENOMINATOR, MigrationOption, TokenAutho
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildNoxmintCurve, FEE_TIERS } from './curve-preset.mjs';
+import { buildNoxxmintCurve, FEE_TIERS } from './curve-preset.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const deployerPath = join(root, '.local', 'mainnet-deployer.json');
@@ -30,7 +30,7 @@ async function loadDeployer() {
 }
 
 function verify(config, fee, claimer) {
-  const expected = buildNoxmintCurve(fee, 'pump');
+  const expected = buildNoxxmintCurve(fee, 'pump');
   const checks = [
     [config.poolFees.baseFee.cliffFeeNumerator.eqn(Math.round(fee * FEE_DENOMINATOR / 100)), 'fee'],
     [config.migratedPoolFeeBps === fee * 100 && config.migrationOption === MigrationOption.MET_DAMM_V2, 'graduation terms'],
@@ -63,7 +63,7 @@ for (const fee of FEE_TIERS) {
   const known = result.configs[String(fee)];
   if (known) { verify(await client.state.getPoolConfig(known), fee, claimer); console.log(`${fee}% verified: ${known}`); continue; }
   const config = Keypair.generate();
-  const tx = await client.partner.createConfig2({ payer: deployer.publicKey, config: config.publicKey, feeClaimer: claimer, leftoverReceiver: claimer, quoteMint: WSOL, ...buildNoxmintCurve(fee, 'pump'), transferFeeParameters: null });
+  const tx = await client.partner.createConfig2({ payer: deployer.publicKey, config: config.publicKey, feeClaimer: claimer, leftoverReceiver: claimer, quoteMint: WSOL, ...buildNoxxmintCurve(fee, 'pump'), transferFeeParameters: null });
   tx.recentBlockhash = (await connection.getLatestBlockhash('confirmed')).blockhash;
   tx.feePayer = deployer.publicKey;
   tx.sign(deployer, config);

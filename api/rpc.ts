@@ -1,7 +1,7 @@
 const allowed = new Set(['getGenesisHash', 'getAccountInfo', 'getMultipleAccounts', 'getProgramAccounts', 'getBalance', 'getLatestBlockhash', 'getSlot', 'getSignatureStatuses', 'getTransaction', 'getSignaturesForAddress', 'getTokenAccountBalance', 'getTokenAccountsByOwner', 'getTokenLargestAccounts', 'simulateTransaction', 'sendTransaction', 'getFeeForMessage', 'getMinimumBalanceForRentExemption']);
 
-/** Production runs mainnet (NOXMINT_NETWORK=mainnet); previews stay on devnet. */
-const upstreamUrl = () => (process.env.NOXMINT_NETWORK === 'mainnet' ? process.env.HELIUS_MAINNET_RPC_URL : process.env.HELIUS_DEVNET_RPC_URL);
+/** Production runs mainnet (NOXXMINT_NETWORK=mainnet); previews stay on devnet. */
+const upstreamUrl = () => ((process.env.NOXXMINT_NETWORK ?? process.env.NOXMINT_NETWORK) === 'mainnet' ? process.env.HELIUS_MAINNET_RPC_URL : process.env.HELIUS_DEVNET_RPC_URL);
 
 async function handler(request: Request): Promise<Response> {
   if (request.method !== 'POST') return Response.json({ error: 'POST required.' }, { status: 405 });

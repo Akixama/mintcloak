@@ -1,4 +1,4 @@
-// Noxmint's hero object: public buys (strands) converge into one bonding curve,
+// Noxxmint's hero object: public buys (strands) converge into one bonding curve,
 // fill a moon that goes from new to full at graduation, then dissolve into an
 // encrypted veil. Drawn in code; pauses when hidden; static for reduced motion.
 

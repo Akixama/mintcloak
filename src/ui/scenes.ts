@@ -66,7 +66,7 @@ export function mountDiscoverScene(canvas: HTMLCanvasElement, phases: () => numb
   const place = (w: number, h: number) => {
     const list = phases();
     count = list.length;
-    const random = rng(hashSeed('noxmint-sky'));
+    const random = rng(hashSeed('noxxmint-sky'));
     const left = w < narrowAt ? 0.4 : 0.52;
     bodies = [];
     list.forEach((_, i) => {
