@@ -199,11 +199,6 @@ function renderSampleBanners() {
 }
 
 function renderHome() {
-  const real = realLaunches();
-  const volume = real.reduce((sum, l) => sum + (l.volumeSol || 0), 0);
-  countUp(document.querySelector('[data-count="launches"]')!, real.length, (n) => String(Math.round(n)));
-  countUp(document.querySelector('[data-count="volume"]')!, volume, (n) => fmt(n, 2));
-  countUp(document.querySelector('[data-count="graduated"]')!, real.filter((l) => l.migrated).length, (n) => String(Math.round(n)));
   $('hero-status').textContent = marketState === 'error' ? `${NET_LABEL} read unavailable` : marketState === 'loading' ? (IS_MAINNET ? 'Reading Solana' : 'Reading Solana devnet') : (IS_MAINNET ? 'Live on Solana' : 'Live on Solana devnet');
   const grid = $('home-grid');
   grid.replaceChildren(...sortLaunches(allLaunches(), 'newest').slice(0, 8).map(card));
