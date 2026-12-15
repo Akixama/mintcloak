@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const rpcUrl = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
-const metadataUri = process.env.MINTCLOAK_SMOKE_METADATA_URI ?? process.env.NOXXMINT_SMOKE_METADATA_URI ?? process.env.NOXMINT_SMOKE_METADATA_URI;
+const metadataUri = process.env.MINTCLOAK_SMOKE_METADATA_URI;
 const execute = process.argv.includes('--execute');
 const configPath = join(root, 'public', 'devnet-configs.json');
 const operatorPath = join(root, '.local', 'devnet-operator.json');

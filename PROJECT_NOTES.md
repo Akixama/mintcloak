@@ -16,7 +16,7 @@ Everything known about the project as of 2026-12-15, written after the local fol
 | Site | https://noxxmint.com (custom domain; was being connected on 2026-12-12) and https://noxmint.vercel.app |
 | X | https://x.com/noxxmint |
 | Code | https://github.com/Akixama/mintcloak (**public** on GitHub as of 2026-12-15; renamed twice, old URLs redirect), branch `main`, gh account `Akixama` |
-| Vercel | project **`noxxmint`** (`prj_8vY0ZWIdAXFKFgz25Zg3CLK3auKo`), team `akixamas-projects`, CLI user `akixama` |
+| Vercel | project **`mintcloak`** (`prj_8vY0ZWIdAXFKFgz25Zg3CLK3auKo`), team `akixamas-projects`, CLI user `akixama` (log in from your own terminal: the Claude app's shell keeps a separate, older login) |
 | Local copy | `C:\Users\hp\Desktop\mintcloak` (recreated 2026-12-15, renamed from `noxmint` the same day) |
 
 ## How a launch works
@@ -97,7 +97,7 @@ Vite + TypeScript single-page app with hash routes (`#/`, `#/discover`, `#/token
 - `scripts/`: curve preset, devnet and mainnet config setup, devnet smoke tests (launch, trade, claim, graduate, metadata, privacy), devnet indexer, fee claim.
 - `tests/`: amount, metadata, rpc (4 tests). CI at `.github/workflows/ci.yml`.
 
-**Environment** (Vercel, production): `VITE_NETWORK=mainnet`, `NOXMINT_NETWORK=mainnet` (the code also accepts `NOXXMINT_NETWORK`), `HELIUS_MAINNET_RPC_URL`, `HELIUS_DEVNET_RPC_URL`, `CRON_SECRET`, `BLOB_READ_WRITE_TOKEN`. Local and preview builds default to devnet.
+**Environment** (Vercel, production): `VITE_NETWORK=mainnet`, `MINTCLOAK_NETWORK=mainnet`, `HELIUS_MAINNET_RPC_URL`, `HELIUS_DEVNET_RPC_URL`, `CRON_SECRET`, `BLOB_READ_WRITE_TOKEN`. Local and preview builds default to devnet.
 
 **Commands:** `npm run dev`, `npm run build`, `npm test`, `npx vercel deploy --prod` (production), `npm run claim:fees`, `SOLANA_RPC_URL=… node scripts/setup-mainnet.mjs --fee-claimer=<address> [--deploy]`.
 
@@ -131,7 +131,6 @@ Only files that were never in git:
 5. The Vercel Hobby plan doesn't allow commercial use; move to Pro when it earns.
 6. The board's volume figures come from the daily devnet index. Mainnet needs live or more frequent indexing.
 7. Ideas: comment threads, profiles for other wallets, notifications, a live price on cards for graduated tokens.
-8. An empty Vercel project named **`noxmint`** was created by mistake on 2026-12-15 while relinking. Delete it in the Vercel dashboard; the real project is `noxxmint`.
 
 ## Rebrand to Mintcloak (2026-12-15)
 
@@ -139,7 +138,7 @@ The visible name, logo, favicon and social preview changed. Status:
 
 - **Done:** GitHub repo renamed to `Akixama/mintcloak`, local folder renamed, seeds and storage keys renamed (old watchlists aren't carried over), every visible name changed.
 - **Waiting on the domain and X handle:** the footer domain, the Follow on X links and `og:image` still use the old addresses until mintcloak.com and the new handle exist.
-- **Waiting on Vercel access** (the CLI here is logged in as `allianjola-9070`, not `akixama`): rename the project, add `MINTCLOAK_NETWORK=mainnet`, then remove the old env fallbacks from `api/rpc.ts`, `api/spr.ts` and two scripts.
+- **Vercel:** project renamed to `mintcloak`, `MINTCLOAK_NETWORK=mainnet` added, the empty `noxmint` project deleted, and the old env fallbacks removed from the code.
 - **Signed metadata message** is now `Mintcloak token metadata`; client and server changed together.
 
 ## History
