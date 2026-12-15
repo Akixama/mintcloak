@@ -2,8 +2,6 @@
 
 **Launch openly. Shield your balance.**
 
-Site: **https://noxxmint.com** · X: **https://x.com/noxxmint**
-
 Mintcloak is a Solana token launchpad, like pump.fun, with one difference: once you own a token, you can keep your balance encrypted.
 
 ## How a launch works

@@ -57,7 +57,7 @@ export function sampleLaunches(now = Date.now()): Launch[] {
   // Anchor to the current hour so ages read naturally but stay stable between refreshes.
   const anchor = Math.floor(now / 3_600_000) * 3_600_000;
   return seeds.map(([name, symbol, description, progress], index) => {
-    const random = rng(hashSeed(`noxxmint-sample-${symbol}`));
+    const random = rng(hashSeed(`mintcloak-sample-${symbol}`));
     const ageHours = index === seeds.length - 1 ? 0.3 : 0.6 + Math.pow(random(), 1.6) * 70;
     const createdAt = anchor - ageHours * 3_600_000;
     const raised = progress * graduationSol('pump');

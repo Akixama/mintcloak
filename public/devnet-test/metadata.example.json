@@ -1,6 +1,6 @@
 {
-  "name": "Noxmint Devnet Test",
+  "name": "Mintcloak Devnet Test",
   "symbol": "NOXTEST",
-  "description": "Devnet-only Noxmint test token for launch and trade verification. It has no monetary value.",
+  "description": "Devnet-only Mintcloak test token for launch and trade verification. It has no monetary value.",
   "image": "https://PUBLIC_HOST/devnet-test/mark.svg"
 }

@@ -29,7 +29,7 @@ export function initLaunchForm() {
     if (!imageUrl && key !== artKey) {
       artKey = key;
       art.querySelector('svg.art')?.remove();
-      art.insertAdjacentHTML('afterbegin', tokenArt(key === '|' ? 'noxxmint-preview' : key));
+      art.insertAdjacentHTML('afterbegin', tokenArt(key === '|' ? 'mintcloak-preview' : key));
     }
   }
   form.addEventListener('input', update);

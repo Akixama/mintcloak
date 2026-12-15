@@ -34,7 +34,7 @@ const visibleSamples = () => (IS_MAINNET && chainPools.length >= 4 ? [] : sample
 let marketState: 'loading' | 'ready' | 'error' = 'loading';
 let marketFilter: 'all' | 'new' | 'live' | 'soon' | 'graduated' | 'watch' = 'all';
 /** Watchlist is a per-browser convenience, so it lives in localStorage. */
-const watchlist = new Set<string>((() => { try { return JSON.parse(localStorage.getItem('mintcloak:watch') || localStorage.getItem('noxxmint:watch') || localStorage.getItem('noxmint:watch') || '[]') as string[]; } catch { return []; } })());
+const watchlist = new Set<string>((() => { try { return JSON.parse(localStorage.getItem('mintcloak:watch') || '[]') as string[]; } catch { return []; } })());
 function toggleWatch(mint: string) {
   if (watchlist.has(mint)) watchlist.delete(mint); else watchlist.add(mint);
   try { localStorage.setItem('mintcloak:watch', JSON.stringify([...watchlist])); } catch { /* storage unavailable */ }

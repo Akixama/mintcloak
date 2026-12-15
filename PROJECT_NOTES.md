@@ -15,9 +15,9 @@ Everything known about the project as of 2026-12-15, written after the local fol
 |---|---|
 | Site | https://noxxmint.com (custom domain; was being connected on 2026-12-12) and https://noxmint.vercel.app |
 | X | https://x.com/noxxmint |
-| Code | https://github.com/Akixama/noxxmint (private; renamed from noxmint, the old URL redirects), branch `main`, gh account `Akixama` |
+| Code | https://github.com/Akixama/mintcloak (**public** on GitHub as of 2026-12-15; renamed twice, old URLs redirect), branch `main`, gh account `Akixama` |
 | Vercel | project **`noxxmint`** (`prj_8vY0ZWIdAXFKFgz25Zg3CLK3auKo`), team `akixamas-projects`, CLI user `akixama` |
-| Local copy | `C:\Users\hp\Desktop\noxmint` (recreated 2026-12-15; the old copy under `Documents\Codex\2026-11-23\...\work\noxmint` was deleted) |
+| Local copy | `C:\Users\hp\Desktop\mintcloak` (recreated 2026-12-15, renamed from `noxmint` the same day) |
 
 ## How a launch works
 
@@ -135,13 +135,11 @@ Only files that were never in git:
 
 ## Rebrand to Mintcloak (2026-12-15)
 
-The visible name, logo, favicon and social preview changed. Kept on purpose:
+The visible name, logo, favicon and social preview changed. Status:
 
-- **Domain and X:** the footer still shows noxxmint.com, the Follow on X links go to x.com/noxxmint and `og:image` points at noxxmint.com. Change them once mintcloak.com and the new X handle exist.
-- **Vercel project, GitHub repo and local folder** are still named noxxmint / noxmint.
-- **Env names:** the code reads `MINTCLOAK_*` first, then `NOXXMINT_*` and `NOXMINT_*`, so the existing Vercel env keeps working.
-- **Storage:** the watchlist moves from `noxxmint:watch` / `noxmint:watch` to `mintcloak:watch` on first save.
-- **Seeds** for sample data, sky stars and the launch preview art keep their old strings so the demo numbers and pictures stay the same.
+- **Done:** GitHub repo renamed to `Akixama/mintcloak`, local folder renamed, seeds and storage keys renamed (old watchlists aren't carried over), every visible name changed.
+- **Waiting on the domain and X handle:** the footer domain, the Follow on X links and `og:image` still use the old addresses until mintcloak.com and the new handle exist.
+- **Waiting on Vercel access** (the CLI here is logged in as `allianjola-9070`, not `akixama`): rename the project, add `MINTCLOAK_NETWORK=mainnet`, then remove the old env fallbacks from `api/rpc.ts`, `api/spr.ts` and two scripts.
 - **Signed metadata message** is now `Mintcloak token metadata`; client and server changed together.
 
 ## History
