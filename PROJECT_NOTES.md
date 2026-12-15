@@ -15,7 +15,7 @@ Everything known about the project as of 2026-12-15, written after the local fol
 |---|---|
 | Site | https://noxxmint.com (custom domain; was being connected on 2026-12-12) and https://noxmint.vercel.app |
 | X | https://x.com/noxxmint |
-| Code | https://github.com/Akixama/noxmint (private), branch `main`, gh account `Akixama` |
+| Code | https://github.com/Akixama/noxxmint (private; renamed from noxmint, the old URL redirects), branch `main`, gh account `Akixama` |
 | Vercel | project **`noxxmint`** (`prj_8vY0ZWIdAXFKFgz25Zg3CLK3auKo`), team `akixamas-projects`, CLI user `akixama` |
 | Local copy | `C:\Users\hp\Desktop\noxmint` (recreated 2026-12-15; the old copy under `Documents\Codex\2026-11-23\...\work\noxmint` was deleted) |
 
