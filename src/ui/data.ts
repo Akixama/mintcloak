@@ -34,7 +34,7 @@ const seeds: Array<[string, string, string, number]> = [
   ['Night Ferry', 'FERRY', 'The last crossing of the day, tokenized. Holders ride free.', 0.47],
   ['Owl Court', 'OWLC', 'A members club for night-owl traders. Meetings start at 3am.', 1],
   ['Velvet Hour', 'VELVET', 'Named after the hour after midnight when everything is quiet.', 0.28],
-  ['Tidewatch', 'TIDE', 'Tracks the tide. Charts the moon. Does nothing else.', 0.62],
+  ['Tidewatch', 'TIDE', 'Tracks the tide. Logs the harbor lights. Does nothing else.', 0.62],
   ['Ember Lane', 'EMBER', 'A street-food collective raising for its first night market.', 0.13],
   ['Low Orbit Club', 'ORBIT', 'For anyone who has stared at satellites from a rooftop.', 0.36],
   ['Paper Crane', 'CRANE', 'One thousand cranes, one wish, one billion tokens.', 0.08],
