@@ -109,7 +109,7 @@ Vite + TypeScript single-page app with hash routes (`#/`, `#/discover`, `#/token
 - **One accent across the site: mint `#5ad19a`**, used for buttons, active states, live dots, gains and the chart line. Drops are coral `#d4574e`.
 - Fonts: Overused Grotesk (UI) and Newsreader (serif display).
 - **Logo: the keyhole coin**, a mint coin with a keyhole cut through it (only your key opens the balance). Used in the header, footer, `public/favicon.svg`, `public/apple-touch-icon.png` and `public/og-image.png`. Source files, a no-words logo and the 1500×500 X banner are in `C:\\Users\\hp\\Desktop\\mintcloak-logos`.
-- Moon-phase progress motif, and a different canvas scene on each page.
+- Progress motif: a keyhole coin whose ring fills with curve progress and locks into the logo (solid mint) at graduation, when liquidity is locked. Used in the home hero, the Discover, Launch and How scenes, the chart marker, badges and token art. Replaced the moon on 2026-12-15.
 - Credits for Unslop (CC BY 4.0) and React Bits CountUp in `site.css` and `THIRD_PARTY_NOTICES.md`.
 
 ## Lost in the 2026-12-15 deletion

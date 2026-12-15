@@ -1,6 +1,10 @@
-// Mintcloak's hero object: public buys (strands) converge into one bonding curve,
-// fill a moon that goes from new to full at graduation, then dissolve into an
-// encrypted veil. Drawn in code; pauses when hidden; static for reduced motion.
+// Mintcloak's hero object: public buys (strands) converge into one bonding curve
+// and fill the ring of a keyhole coin. At graduation the coin locks into the logo
+// (liquidity locked for good), holds, and the cycle starts again; what flows past it
+// dissolves into an encrypted veil. Drawn in code; pauses when hidden; static for
+// reduced motion.
+
+import { MINT, drawLock } from './kit';
 
 type Point = { x: number; y: number };
 type Pulse = { strand: number; t: number; speed: number; size: number };
@@ -12,7 +16,7 @@ export function mountHero(canvas: HTMLCanvasElement, quiet: boolean) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   let w = 0, h = 0, raf = 0, visible = false, last = 0, nextPulse = 0;
-  let moonPhase = 0.35, flash = 0;
+  let fill = 0.35, flash = 0, hold = 0;
   let strands: Point[][] = [];
   let curve: Point[] = [];
   let G: Point = { x: 0, y: 0 };
@@ -106,7 +110,7 @@ export function mountHero(canvas: HTMLCanvasElement, quiet: boolean) {
       p.t += (dt / 1000) * p.speed * (0.6 + p.t * 1.4);
       if (p.t >= 1) {
         pulses.splice(i, 1);
-        moonPhase += 0.045 * p.size;
+        if (hold <= 0) fill += 0.045 * p.size;
         for (let k = 0; k < 2 + Math.round(p.size); k++) sparks.push({ x: G.x + 10, y: G.y + (Math.random() - 0.5) * 8, vx: 30 + Math.random() * 70, vy: (Math.random() - 0.5) * 18, life: 1 });
         continue;
       }
@@ -121,7 +125,9 @@ export function mountHero(canvas: HTMLCanvasElement, quiet: boolean) {
       }
     }
 
-    if (moonPhase >= 1) { moonPhase = 0.02; flash = 1; }
+    // Locked: hold the logo for a moment, then open a fresh curve.
+    if (fill >= 1 && hold <= 0) { fill = 1; hold = 1800; flash = 1; }
+    else if (hold > 0) { hold -= dt; if (hold <= 0) fill = 0.02; }
     flash = Math.max(0, flash - dt / 1400);
 
     // The veil: encrypted holdings. Sparks light quantised cells, which decay.
@@ -147,32 +153,33 @@ export function mountHero(canvas: HTMLCanvasElement, quiet: boolean) {
       }
     }
 
-    // The moon at graduation.
-    const R = quiet ? 13 : 15;
+    // The keyhole coin at graduation, inside a slowly turning dial.
+    const R = quiet ? 14 : 17;
+    const p = Math.min(1, fill);
     const glow = c.createRadialGradient(G.x, G.y, 0, G.x, G.y, R * 6);
-    glow.addColorStop(0, `rgba(244,242,233,${0.14 + moonPhase * 0.14 + flash * 0.3})`);
-    glow.addColorStop(1, 'rgba(244,242,233,0)');
+    glow.addColorStop(0, p >= 1 ? `rgba(90,209,154,${0.22 + flash * 0.3})` : `rgba(244,242,233,${0.1 + p * 0.12})`);
+    glow.addColorStop(1, 'rgba(90,209,154,0)');
     c.fillStyle = glow; c.fillRect(G.x - R * 6, G.y - R * 6, R * 12, R * 12);
-    c.beginPath(); c.arc(G.x, G.y, R, 0, Math.PI * 2); c.fillStyle = '#0b0b0d'; c.fill();
-    c.strokeStyle = 'rgba(244,242,233,.35)'; c.lineWidth = 1; c.stroke();
-    const lit = new Path2D(moonSvg(G.x, G.y, R - 0.5, Math.min(1, moonPhase)));
-    c.fillStyle = '#f4f2e9'; c.fill(lit);
+    const ticks = 48, spin = reduced.matches ? 0 : now / 9000;
+    c.lineWidth = 1;
+    for (let i = 0; i < ticks; i++) {
+      const f = i / ticks, ang = -Math.PI / 2 + f * Math.PI * 2 + (p >= 1 ? 0 : spin);
+      const lit = f < p;
+      const r1 = R + 6, r2 = R + (i % 4 === 0 ? 12 : 9);
+      c.strokeStyle = lit ? `rgba(90,209,154,${p >= 1 ? 0.75 : 0.55})` : 'rgba(244,242,233,.12)';
+      c.beginPath(); c.moveTo(G.x + Math.cos(ang) * r1, G.y + Math.sin(ang) * r1); c.lineTo(G.x + Math.cos(ang) * r2, G.y + Math.sin(ang) * r2); c.stroke();
+    }
+    drawLock(c, G.x, G.y, R, p);
     if (flash > 0) {
-      c.beginPath(); c.arc(G.x, G.y, R + (1 - flash) * 46, 0, Math.PI * 2);
-      c.strokeStyle = `rgba(244,242,233,${flash * 0.6})`; c.lineWidth = 1; c.stroke();
+      c.beginPath(); c.arc(G.x, G.y, R + 12 + (1 - flash) * 56, 0, Math.PI * 2);
+      c.strokeStyle = MINT; c.globalAlpha = flash * 0.7; c.lineWidth = 1.2; c.stroke(); c.globalAlpha = 1;
     }
     if (!quiet && w >= 700) {
       c.font = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
       c.fillStyle = 'rgba(164,163,158,.7)';
-      c.fillText('graduation · 85 SOL', G.x - 56, G.y + R + 22);
+      c.fillText(p >= 1 ? 'liquidity locked' : 'graduation · 85 SOL', G.x - 56, G.y + R + 30);
       c.fillText('held unseen', Math.min(w - 90, G.x + 120), G.y - 46);
     }
-  }
-
-  function moonSvg(cx: number, cy: number, r: number, p: number) {
-    if (p >= 0.999) return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
-    const rx = r * Math.abs(1 - 2 * p);
-    return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${p < 0.5 ? 0 : 1} ${cx} ${cy - r}Z`;
   }
 
   function frame(now: number) {

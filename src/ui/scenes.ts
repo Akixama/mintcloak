@@ -1,12 +1,12 @@
-// One drawn scene per inner page. The home page keeps the curve-to-moon hero
-// (hero.ts); these are quieter and each shows what its page is for.
+// One drawn scene per inner page. The home page keeps the curve-to-lock hero
+// (hero.ts); these are quieter and each shows what its page is for. A launch is
+// always a keyhole coin whose ring fills with curve progress and locks at graduation.
 // All of them pause offscreen and render one still frame for reduced motion.
 
-import { hashSeed, moonPath, rng } from './kit';
+import { drawLock, hashSeed, inKeyhole, rng } from './kit';
 
 type Draw = (c: CanvasRenderingContext2D, w: number, h: number, now: number, dt: number) => void;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const MOON = '#f4f2e9';
 const narrowAt = 700;
 
 function run(canvas: HTMLCanvasElement, draw: Draw, onResize?: (w: number, h: number) => void) {
@@ -40,24 +40,15 @@ function run(canvas: HTMLCanvasElement, draw: Draw, onResize?: (w: number, h: nu
   reduced.addEventListener('change', () => { resize(); play(); });
 }
 
-function moon(c: CanvasRenderingContext2D, x: number, y: number, r: number, phase: number, alpha = 1) {
-  c.globalAlpha = alpha;
-  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
-  c.fillStyle = '#0c0c0f'; c.fill();
-  c.strokeStyle = 'rgba(244,242,233,.32)'; c.lineWidth = 1; c.stroke();
-  if (phase > 0.01) { c.fillStyle = MOON; c.fill(new Path2D(moonPath(x, y, Math.max(0.5, r - 0.6), phase))); }
-  c.globalAlpha = 1;
-}
-
-function glow(c: CanvasRenderingContext2D, x: number, y: number, r: number, a: number) {
+function glow(c: CanvasRenderingContext2D, x: number, y: number, r: number, a: number, rgb = '244,242,233') {
   const g = c.createRadialGradient(x, y, 0, x, y, r);
-  g.addColorStop(0, `rgba(244,242,233,${a})`); g.addColorStop(1, 'rgba(244,242,233,0)');
+  g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`);
   c.fillStyle = g; c.fillRect(x - r, y - r, r * 2, r * 2);
 }
 
 const mono = '11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 
-/** Discover: a sky where every moon is a launch and its phase is curve progress. */
+/** Discover: a field where every coin is a launch; its ring is curve progress, solid mint once locked. */
 export function mountDiscoverScene(canvas: HTMLCanvasElement, phases: () => number[]) {
   type Body = { x: number; y: number; r: number; seed: number; drift: number };
   let bodies: Body[] = [];
@@ -75,7 +66,7 @@ export function mountDiscoverScene(canvas: HTMLCanvasElement, phases: () => numb
         x = w * (left + random() * (0.97 - left)); y = h * (0.12 + random() * 0.76);
         if (bodies.every((b) => Math.hypot(b.x - x, b.y - y) > 46)) break;
       }
-      bodies.push({ x, y, r: 5 + random() * 9, seed: i * 1.7, drift: 0.4 + random() * 0.6 });
+      bodies.push({ x, y, r: 6 + random() * 10, seed: i * 1.7, drift: 0.4 + random() * 0.6 });
     });
     stars = Array.from({ length: 90 }, () => [random() * w, random() * h, random() * 1.1 + 0.2, random() * 6]);
   };
@@ -99,13 +90,13 @@ export function mountDiscoverScene(canvas: HTMLCanvasElement, phases: () => numb
     }));
     pos.forEach((p, i) => {
       const phase = list[i] ?? 0;
-      if (phase >= 1) glow(c, p.x, p.y, p.r * 4, 0.18);
-      moon(c, p.x, p.y, p.r, phase, 0.9);
+      if (phase >= 1) glow(c, p.x, p.y, p.r * 4, 0.2, '90,209,154');
+      drawLock(c, p.x, p.y, p.r, phase, 0.92);
     });
   }, place);
 }
 
-/** Launch: a moon waxing from new to full inside a ring of mint ticks. */
+/** Launch: a keyhole coin filling inside a ring of supply ticks, locking when full. */
 export function mountLaunchScene(canvas: HTMLCanvasElement) {
   type Mote = { a: number; d: number; v: number };
   const motes: Mote[] = [];
@@ -117,16 +108,17 @@ export function mountLaunchScene(canvas: HTMLCanvasElement) {
     const period = 7000;
     const cycle = Math.floor(now / period);
     const raw = (now % period) / period;
-    const phase = reduced.matches ? 0.62 : Math.min(1, raw / 0.85);
-    if (cycle !== lastCycle) { lastCycle = cycle; flash = 1; }
+    const phase = reduced.matches ? 0.62 : Math.min(1, raw / 0.8);
+    const locked = phase >= 1;
+    if (locked && lastCycle !== cycle) { lastCycle = cycle; flash = 1; }
     flash = Math.max(0, flash - dt / 1200);
-    // Ticks: the supply ring fills with the moon.
+    // Ticks: the supply ring fills with the coin.
     const ticks = 72;
     for (let i = 0; i < ticks; i++) {
       const a = -Math.PI / 2 + (i / ticks) * Math.PI * 2;
       const lit = i / ticks <= phase;
       const r1 = R + 18, r2 = R + (i % 6 === 0 ? 30 : 24);
-      c.strokeStyle = lit ? 'rgba(244,242,233,.55)' : 'rgba(244,242,233,.1)';
+      c.strokeStyle = lit ? `rgba(90,209,154,${locked ? 0.8 : 0.55})` : 'rgba(244,242,233,.1)';
       c.lineWidth = 1;
       c.beginPath(); c.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); c.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2); c.stroke();
     }
@@ -139,15 +131,15 @@ export function mountLaunchScene(canvas: HTMLCanvasElement) {
       c.fillStyle = `rgba(244,242,233,${Math.min(0.6, (R * 3.6 - m.d) / (R * 3)) })`;
       c.beginPath(); c.arc(cx + Math.cos(m.a) * m.d, cy + Math.sin(m.a) * m.d, 1.2, 0, Math.PI * 2); c.fill();
     }
-    glow(c, cx, cy, R * 2.6, 0.06 + phase * 0.12 + flash * 0.2);
-    moon(c, cx, cy, R, phase);
+    glow(c, cx, cy, R * 2.6, locked ? 0.16 + flash * 0.2 : 0.05 + phase * 0.08, locked ? '90,209,154' : '244,242,233');
+    drawLock(c, cx, cy, R, phase);
     if (flash > 0) {
-      c.strokeStyle = `rgba(244,242,233,${flash * 0.5})`;
+      c.strokeStyle = `rgba(90,209,154,${flash * 0.6})`;
       c.beginPath(); c.arc(cx, cy, R + 34 + (1 - flash) * 60, 0, Math.PI * 2); c.stroke();
     }
     if (!narrow) {
       c.font = mono; c.fillStyle = 'rgba(164,163,158,.75)'; c.textAlign = 'center';
-      c.fillText(`${Math.round(phase * 1000).toLocaleString('en-US')},000,000 minted`, cx, cy + R + 56);
+      c.fillText(locked ? 'graduated · liquidity locked' : `${Math.round(phase * 1000).toLocaleString('en-US')},000,000 minted`, cx, cy + R + 56);
       c.textAlign = 'start';
     }
   });
@@ -195,11 +187,11 @@ export function mountPortfolioScene(canvas: HTMLCanvasElement) {
   });
 }
 
-/** How it works: the four stages as four moons, with a pulse walking between them. */
+/** How it works: the four stages as four keyhole coins, with a pulse walking between them. */
 export function mountHowScene(canvas: HTMLCanvasElement) {
   const labels = ['launch', 'trade', 'graduate', 'hold unseen'];
   const phases = [0.04, 0.5, 1, 1];
-  const dots = Array.from({ length: 120 }, (_, i) => { const r = rng(i + 7); return [r() * 2 - 1, r() * 2 - 1, r() * 4] as const; });
+  const dots = Array.from({ length: 220 }, (_, i) => { const r = rng(i + 7); return [r() * 2 - 1, r() * 2 - 1, r() * 4] as const; });
   run(canvas, (c, w, h, now) => {
     const narrow = w < narrowAt;
     const x0 = w * (narrow ? 0.46 : 0.56), x1 = w * 0.92, y = h * 0.5;
@@ -217,12 +209,12 @@ export function mountHowScene(canvas: HTMLCanvasElement) {
     c.beginPath(); c.moveTo(Math.max(xs[0], hx - 120), y); c.lineTo(hx, y); c.stroke();
     xs.forEach((x, i) => {
       const near = Math.max(0, 1 - Math.abs(head - i) * 1.6);
-      glow(c, x, y, R * 3.2, 0.05 + near * 0.22);
-      if (i < 3) moon(c, x, y, R, phases[i]);
+      glow(c, x, y, R * 3.2, 0.05 + near * 0.22, i === 2 ? '90,209,154' : '244,242,233');
+      if (i < 3) drawLock(c, x, y, R, phases[i]);
       else {
-        // The veiled moon: a full disc you can only see as scattered points.
+        // The cloaked coin: you only see it as scattered points, keyhole and all.
         for (const [dx, dy, p] of dots) {
-          if (dx * dx + dy * dy > 1) continue;
+          if (dx * dx + dy * dy > 1 || inKeyhole(dx, dy)) continue;
           const a = 0.15 + 0.45 * (0.5 + 0.5 * Math.sin(now / 600 + p));
           c.fillStyle = `rgba(244,242,233,${a})`;
           c.fillRect(x + dx * R - 0.8, y + dy * R - 0.8, 1.6, 1.6);

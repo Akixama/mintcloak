@@ -2,7 +2,7 @@ import { Buffer } from 'buffer';
 import type { TradeQuote } from './trade';
 import { mountHero } from './ui/hero';
 import { mountDiscoverScene, mountHowScene, mountLaunchScene, mountPortfolioScene } from './ui/scenes';
-import { ago, amount, hashSeed, rng, artSquare, badge, compact, countUp, escapeHtml, fmt, miniCurve, moonPath, short, tiny, tokenHue, toast, usd } from './ui/kit';
+import { ago, amount, hashSeed, rng, artSquare, badge, compact, countUp, escapeHtml, fmt, lockMark, miniCurve, short, tiny, tokenHue, toast, usd } from './ui/kit';
 import { SUPPLY, curveBuy, curveMcap, curveSell, fakeAddress, graduationSol, isNew, migrationTokens, tokensSold, raisedSol, sampleDataOn, sampleLaunches, type CurveId, type Launch, type Trade } from './ui/data';
 import type { ChartMode, ChartStyle, PriceChart } from './ui/chart';
 import { connectedWallet, initLaunchForm, initWallet } from './ui/forms';
@@ -266,8 +266,7 @@ function curveChart(l: Launch) {
     <line x1="${X(Q)}" y1="${T}" x2="${X(Q)}" y2="${T + ph}" stroke="rgba(240,239,234,.3)" stroke-dasharray="2 4"/>
     <text x="${X(Q) - 6}" y="${T + ph - 8}" text-anchor="end">graduation</text>
     <circle cx="${mx}" cy="${my}" r="16" fill="rgba(244,242,233,.08)"/>
-    <circle cx="${mx}" cy="${my}" r="9" fill="#0b0b0d" stroke="rgba(244,242,233,.5)"/>
-    <path d="${moonPath(mx, my, 8.5, l.migrated ? 1 : l.progress)}" fill="#f4f2e9"/>
+    ${lockMark(mx, my, 9.5, l.migrated ? 1 : l.progress)}
     <text x="${mx > W - 140 ? mx - 18 : mx + 16}" y="${my + (my < T + 30 ? 26 : -14)}" text-anchor="${mx > W - 140 ? 'end' : 'start'}" style="fill: #f0efea">${fmt(raised, 2)} SOL${l.migrated ? ' · complete' : ''}</text>`;
 }
 
@@ -720,9 +719,9 @@ $('port-fees').addEventListener('click', async (event) => {
 
 function renderRows() {
   const steps: Array<[string, string, HTMLElement]> = [
-    ['Launch', 'Pick a name, a picture and a 2–4% fee. One billion tokens are minted and the mint authority is revoked.', badge('curve', 'New moon', 0.04)],
-    ['Trade on the curve', 'Anyone can buy and sell from the first second. The price rises as SOL comes in, and every trade is public.', badge('curve', 'Waxing', 0.5)],
-    ['Graduate', 'At 85 SOL the pool moves to Meteora DAMM v2 and its liquidity is locked for good. The creator keeps 80% of fees.', badge('graduated', 'Full moon')],
+    ['Launch', 'Pick a name, a picture and a 2–4% fee. One billion tokens are minted and the mint authority is revoked.', badge('curve', 'Open', 0.04)],
+    ['Trade on the curve', 'Anyone can buy and sell from the first second. The price rises as SOL comes in, and every trade is public.', badge('curve', 'Filling', 0.5)],
+    ['Graduate', 'At 85 SOL the pool moves to Meteora DAMM v2 and its liquidity is locked for good. The creator keeps 80% of fees.', badge('graduated', 'LP locked')],
     ['Hold unseen', 'Move tokens into your Privacy Rings balance on the Portfolio page. What you hold and send privately is encrypted; only keys opened in your browser can read it.', badge('built', IS_MAINNET ? 'Beta' : 'Live on devnet')],
   ];
   const rows = (target: string, list: typeof steps) => $(target).replaceChildren(...list.map(([title, text, b], i) => {

@@ -1,4 +1,4 @@
-// Small UI kit: seeded randomness, token art, moon-phase badges and formatting.
+// Small UI kit: seeded randomness, token art, keyhole-coin badges and formatting.
 
 export function hashSeed(text: string) {
   let h = 2166136261;
@@ -17,19 +17,70 @@ export function rng(seed: number) {
   };
 }
 
-/** Lit part of a moon at phase p (0 new, 1 full), as an SVG path. */
-export function moonPath(cx: number, cy: number, r: number, p: number) {
-  const phase = Math.min(1, Math.max(0, p));
-  if (phase >= 0.999) return `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${r * 2} 0a${r} ${r} 0 1 0 ${-r * 2} 0Z`;
-  const rx = r * Math.abs(1 - 2 * phase);
-  const sweep = phase < 0.5 ? 0 : 1;
-  return `M${cx} ${cy - r}A${r} ${r} 0 0 1 ${cx} ${cy + r}A${rx} ${r} 0 0 ${sweep} ${cx} ${cy - r}Z`;
+export const MINT = '#5ad19a';
+export const INK = '#08080a';
+
+/** The logo's keyhole, scaled to a coin of radius r centred on (cx, cy), as an SVG path. */
+export function keyholePath(cx: number, cy: number, r: number) {
+  const hr = r * 0.25, hy = cy - r * 0.214;
+  const f = (n: number) => n.toFixed(2);
+  return `M${f(cx - hr)} ${f(hy)}a${f(hr)} ${f(hr)} 0 1 1 ${f(hr * 2)} 0a${f(hr)} ${f(hr)} 0 1 1 ${f(-hr * 2)} 0Z` +
+    `M${f(cx - r * 0.143)} ${f(cy - r * 0.071)}L${f(cx + r * 0.143)} ${f(cy - r * 0.071)}L${f(cx + r * 0.232)} ${f(cy + r * 0.5)}L${f(cx - r * 0.232)} ${f(cy + r * 0.5)}Z`;
 }
 
-export function moonIcon(p: number, size = 12) {
-  const r = size / 2 - 1;
-  const c = size / 2;
-  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1"/><path d="${moonPath(c, c, r, p)}" fill="currentColor"/></svg>`;
+/** Whether a point (in coin radii from the centre) falls inside the keyhole. */
+export function inKeyhole(dx: number, dy: number) {
+  if (dx * dx + (dy + 0.214) ** 2 < 0.0625) return true;
+  if (dy < -0.071 || dy > 0.5) return false;
+  return Math.abs(dx) < 0.143 + ((dy + 0.071) / 0.571) * 0.089;
+}
+
+/** Clockwise arc from the top covering fraction p of a circle, as an SVG path. */
+export function arcPath(cx: number, cy: number, r: number, p: number) {
+  const q = Math.min(0.9999, Math.max(0, p));
+  const a = -Math.PI / 2 + q * Math.PI * 2;
+  return `M${cx} ${cy - r}A${r} ${r} 0 ${q > 0.5 ? 1 : 0} 1 ${(cx + Math.cos(a) * r).toFixed(2)} ${(cy + Math.sin(a) * r).toFixed(2)}`;
+}
+
+/**
+ * A launch as a keyhole coin, in SVG: the ring fills with curve progress and at
+ * graduation (p = 1) the coin locks into the logo, solid mint with a dark keyhole.
+ */
+export function lockMark(cx: number, cy: number, r: number, p: number) {
+  if (p >= 0.999) return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${MINT}"/><circle cx="${cx}" cy="${cy}" r="${r * 0.79}" fill="none" stroke="${INK}" stroke-opacity=".25" stroke-width="${Math.max(0.8, r * 0.07)}"/><path d="${keyholePath(cx, cy, r)}" fill="${INK}"/>`;
+  const w = Math.max(1.4, Math.min(r * 0.16, 5));
+  return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#0c0c0f" stroke="rgba(244,242,233,.3)"/>${p > 0.01 ? `<path d="${arcPath(cx, cy, r - w / 2, p)}" fill="none" stroke="${MINT}" stroke-width="${w}" stroke-linecap="round"/>` : ''}<path d="${keyholePath(cx, cy, r)}" fill="#f4f2e9" fill-opacity="${(0.4 + p * 0.45).toFixed(2)}"/>`;
+}
+
+/** Small keyhole coin for badges, drawn in the badge's own colour. */
+export function lockIcon(p: number, size = 12) {
+  const c = size / 2, r = c - 1;
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>${p > 0.01 ? `<path d="${arcPath(c, c, r, p)}" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>` : ''}<path d="${keyholePath(c, c, r * 1.05)}" fill="currentColor"/></svg>`;
+}
+
+/** The same keyhole coin on a canvas, for the page scenes and the hero. */
+export function drawLock(c: CanvasRenderingContext2D, x: number, y: number, r: number, p: number, alpha = 1) {
+  c.globalAlpha = alpha;
+  const locked = p >= 0.999;
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2);
+  c.fillStyle = locked ? MINT : '#0c0c0f'; c.fill();
+  if (locked) {
+    c.strokeStyle = 'rgba(8,8,10,.25)'; c.lineWidth = Math.max(0.8, r * 0.07);
+    c.beginPath(); c.arc(x, y, r * 0.79, 0, Math.PI * 2); c.stroke();
+  } else {
+    c.strokeStyle = 'rgba(244,242,233,.3)'; c.lineWidth = 1; c.stroke();
+    if (p > 0.01) {
+      const w = Math.max(1.4, Math.min(r * 0.16, 5));
+      c.strokeStyle = MINT; c.lineWidth = w; c.lineCap = 'round';
+      c.beginPath(); c.arc(x, y, r - w / 2, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2); c.stroke();
+      c.lineCap = 'butt';
+    }
+  }
+  if (r >= 4.5) {
+    c.fillStyle = locked ? INK : `rgba(244,242,233,${0.4 + p * 0.45})`;
+    c.fill(new Path2D(keyholePath(x, y, r)));
+  }
+  c.globalAlpha = 1;
 }
 
 const hues = [8, 22, 34, 44, 196, 208, 222, 338, 352, 186];
@@ -48,7 +99,7 @@ export function tokenArt(seed: string) {
   let shape = '';
   if (motif === 0) {
     const p = 0.18 + random() * 0.5;
-    shape = `<circle cx="100" cy="62" r="34" fill="${deep}" stroke="${ink}" stroke-opacity=".3"/><path d="${moonPath(100, 62, 34, p)}" fill="${ink}" opacity=".92"/>`;
+    shape = `<circle cx="100" cy="62" r="34" fill="${deep}" stroke="${ink}" stroke-opacity=".3"/><path d="${arcPath(100, 62, 31, p)}" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round" opacity=".92"/><path d="${keyholePath(100, 62, 34)}" fill="${ink}" opacity=".92"/>`;
   } else if (motif === 1) {
     for (let i = 0; i < 7; i++) shape += `<circle cx="${70 + random() * 60}" cy="${50 + random() * 30}" r="${10 + i * 9}" fill="none" stroke="${ink}" stroke-opacity="${0.75 - i * 0.09}" stroke-width="${1.6 - i * 0.12}"/>`;
   } else if (motif === 2) {
@@ -75,7 +126,7 @@ export function badge(kind: BadgeKind, label: string, progress = 0) {
   el.className = `badge${kind === 'sample' ? ' sample' : kind === 'planned' || kind === 'gated' ? ' quiet' : ''}`;
   let icon = '';
   if (kind === 'live' || kind === 'new') icon = '<span class="radar" aria-hidden="true"></span>';
-  else if (kind === 'curve') icon = moonIcon(progress);
+  else if (kind === 'curve') icon = lockIcon(progress);
   else if (kind === 'graduated' || kind === 'built') icon = `<svg viewBox="0 0 12 12" aria-hidden="true" class="check-draw"><circle cx="6" cy="6" r="5.5" fill="currentColor" opacity=".9"/><path d="M3.4 6.2 5.2 8l3.4-3.8" fill="none" stroke="#08080a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   else if (kind === 'loading') icon = '<span class="spin" aria-hidden="true"></span>';
   else if (kind === 'sample') icon = '<svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.5" fill="none" stroke="currentColor" stroke-dasharray="2 2"/></svg>';
@@ -198,10 +249,4 @@ export function miniCurve(progress: number, migrated: boolean) {
     <circle class="lc-dot-halo" cx="${mx}" cy="${my}" r="9" fill="rgba(90,209,154,.16)"/>
     <circle cx="${mx}" cy="${my}" r="4" fill="#5ad19a"/>
   </svg>`;
-}
-
-/** Larger moon for the card corner: lit fraction is curve progress. */
-export function moonDisc(p: number, size = 36) {
-  const c = size / 2, r = c - 1.5;
-  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#0c0c0f" stroke="rgba(240,239,234,.28)"/><path d="${moonPath(c, c, r - 0.5, p)}" fill="#f4f2e9"/></svg>`;
 }
