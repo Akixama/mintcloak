@@ -3,7 +3,7 @@ import { DynamicBondingCurveClient, FEE_DENOMINATOR, MigrationOption, TokenAutho
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildNoxxmintCurve, FEE_TIERS } from './curve-preset.mjs';
+import { buildMintcloakCurve, FEE_TIERS } from './curve-preset.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const localDir = join(root, '.local');
@@ -18,7 +18,7 @@ const DEVNET_GENESIS_HASH = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG';
 const EXPECTED_SUPPLY = '1000000000000000';
 
 function assertConfig(config, fee, creatorShare, curve) {
-  const expected = buildNoxxmintCurve(fee, curve);
+  const expected = buildMintcloakCurve(fee, curve);
   if (!config) throw new Error(`${fee}% config is absent on devnet.`);
   const numerator = Math.round(fee * FEE_DENOMINATOR / 100);
   if (!config.poolFees.baseFee.cliffFeeNumerator.eqn(numerator) || config.poolFees.baseFee.firstFactor !== 0) throw new Error(`${fee}% config has unexpected curve fees.`);
@@ -78,7 +78,7 @@ async function main() {
       continue;
     }
     const config = Keypair.generate();
-    const params = buildNoxxmintCurve(fee, 'pump');
+    const params = buildMintcloakCurve(fee, 'pump');
     const transaction = await client.partner.createConfig2({
       payer: operator.publicKey,
       config: config.publicKey,

@@ -1,4 +1,4 @@
-// Noxxmint's own fee share, shared by the fee claimer page and scripts/claim-fees-devnet.mjs.
+// Mintcloak's own fee share, shared by the fee claimer page and scripts/claim-fees-devnet.mjs.
 // Two sources: the partner 20% of each bonding curve's trading fee, and the permanently locked
 // DAMM v2 LP positions the fee claimer receives when a launch graduates.
 import { DynamicBondingCurveClient } from '@meteora-ag/dynamic-bonding-curve-sdk';

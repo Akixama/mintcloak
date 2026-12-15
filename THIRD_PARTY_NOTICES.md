@@ -38,4 +38,4 @@ The token price chart uses [TradingView Lightweight Charts™](https://www.tradi
 
 ## Typefaces
 
-[Overused Grotesk](https://github.com/RandomMaerks/Overused-Grotesk) by Bao Nguyen / RandomMaerks and [Newsreader](https://github.com/productiontype/NewsReader) by Production Type are licensed under the SIL Open Font License 1.1. Noxxmint uses Overused Grotesk for interface text and Newsreader for editorial display text. Copies of their licenses are included in `public/fonts/`.
+[Overused Grotesk](https://github.com/RandomMaerks/Overused-Grotesk) by Bao Nguyen / RandomMaerks and [Newsreader](https://github.com/productiontype/NewsReader) by Production Type are licensed under the SIL Open Font License 1.1. Mintcloak uses Overused Grotesk for interface text and Newsreader for editorial display text. Copies of their licenses are included in `public/fonts/`.

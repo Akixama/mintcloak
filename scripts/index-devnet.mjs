@@ -65,7 +65,7 @@ function decodeTrade(transaction, pool, programId) {
 
 export async function runIndex(options = {}) {
   const localDir = options.stateDir || join(root, '.local');
-  const publishBlob = options.publishBlob || (process.env.NOXXMINT_BLOB_INDEX ?? process.env.NOXMINT_BLOB_INDEX) === '1';
+  const publishBlob = options.publishBlob || (process.env.MINTCLOAK_BLOB_INDEX ?? process.env.NOXXMINT_BLOB_INDEX ?? process.env.NOXMINT_BLOB_INDEX) === '1';
   const databasePath = join(localDir, 'devnet-trades.sqlite');
   if (new URL(rpcUrl).protocol !== 'https:') throw new Error('A secure devnet RPC is required.');
   const connection = new Connection(rpcUrl, 'confirmed');

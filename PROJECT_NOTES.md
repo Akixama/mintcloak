@@ -1,10 +1,10 @@
-# Noxxmint project notes
+# Mintcloak project notes
 
 Everything known about the project as of 2026-12-15, written after the local folder was deleted and recreated from GitHub. No secrets are in this file.
 
 ## What it is
 
-**Noxxmint** (spelled **Noxmint** until 2026-12-12) is a Solana token launchpad in the style of pump.fun. Anyone can launch a token on a bonding curve. Trading is public. Holders can move tokens into an encrypted private balance built on Helius **Privacy Rings**. That privacy layer is the difference from other launchpads.
+**Mintcloak** (called **Noxmint** until 2026-12-12, then **Noxxmint** until the rebrand on 2026-12-15) is a Solana token launchpad in the style of pump.fun. Anyone can launch a token on a bonding curve. Trading is public. Holders can move tokens into an encrypted private balance built on Helius **Privacy Rings**. That privacy layer is the difference from other launchpads.
 
 - Tagline: "Launch openly. Shield your balance." (earlier: "Launch openly. Hold unseen.")
 - Status: live on **Solana mainnet** since about 2026-11-27. No real launch has happened yet. Two labelled demo launches fill the market.
@@ -31,8 +31,8 @@ Graduation needs a separate migration transaction once the curve fills. Meteora'
 
 - Each trade pays a fixed fee of 2%, 3% or 4%, chosen at launch.
 - Meteora takes **20%** of every fee (protocol fee, on both DBC and DAMM v2).
-- The rest splits **80% creator / 20% Noxxmint**. At 3% that is 1.92% of volume to the creator and **0.48% to Noxxmint**.
-- After graduation, Noxxmint owns 20% of the locked LP, so it keeps earning 20% of that pool's fees.
+- The rest splits **80% creator / 20% Mintcloak**. At 3% that is 1.92% of volume to the creator and **0.48% to Mintcloak**.
+- After graduation, Mintcloak owns 20% of the locked LP, so it keeps earning 20% of that pool's fees.
 - No launch fee or graduation fee (both 0). Both could be added in new configs.
 - **Fee claimer (mainnet): `GgaSh5Tghc3wpQgKgxQs86yfyfXoaLK25Z6QmJWXFuGQ`** (the owner's Phantom). Claim from `#/fees` with that wallet connected (**Claim all**), or with `npm run claim:fees` on devnet.
 - Creators claim their 80% from Portfolio.
@@ -73,7 +73,7 @@ Graduation needs a separate migration transaction once the curve fills. Meteora'
 
 ## Privacy Rings
 
-- SDK `@heliuslabs/spr` **0.9.0-alpha**. Helius says it is unaudited; Noxxmint labels it **beta**.
+- SDK `@heliuslabs/spr` **0.9.0-alpha**. Helius says it is unaudited; Mintcloak labels it **beta**.
 - Flow: sign one derivation message, then keys live in memory until Lock. Create private balance (register), Move in (deposit SOL or SPL), Send (private transfer to a registered wallet), Move out (withdraw).
 - **Private:** private balances and private transfer amounts and recipients. **Public:** launches, trades, deposits, withdrawals and wallet addresses.
 - Transactions are Solana **version 1**, signed through Wallet Standard. Ledger can't sign them yet.
@@ -108,6 +108,7 @@ Vite + TypeScript single-page app with hash routes (`#/`, `#/discover`, `#/token
 - Black palette with an off-white "moon" (`#f4f2e9`).
 - **One accent across the site: mint `#5ad19a`**, used for buttons, active states, live dots, gains and the chart line. Drops are coral `#d4574e`.
 - Fonts: Overused Grotesk (UI) and Newsreader (serif display).
+- **Logo: the keyhole coin**, a mint coin with a keyhole cut through it (only your key opens the balance). Used in the header, footer, `public/favicon.svg`, `public/apple-touch-icon.png` and `public/og-image.png`. Source files, a no-words logo and the 1500×500 X banner are in `C:\\Users\\hp\\Desktop\\mintcloak-logos`.
 - Moon-phase progress motif, and a different canvas scene on each page.
 - Credits for Unslop (CC BY 4.0) and React Bits CountUp in `site.css` and `THIRD_PARTY_NOTICES.md`.
 
@@ -119,7 +120,7 @@ Only files that were never in git:
 - `.local/devnet-operator.json`: gone; devnet only. Future devnet smoke tests and devnet fee claims need a new operator and new devnet configs, or can be skipped.
 - `.local/helius-rpc-url.txt` (devnet URL): gone locally; still set in Vercel. `.local/helius-mainnet-url.txt` was recreated.
 - `.local` receipts, the devnet trade SQLite database and the cron secret copy: gone; the cron secret is still in Vercel.
-- `Noxmint-overview.md`: recreated as `Noxxmint-overview.md`.
+- `Noxmint-overview.md`: recreated as `Noxxmint-overview.md`, renamed `Mintcloak-overview.md` in the rebrand.
 
 ## Open items
 
@@ -132,6 +133,17 @@ Only files that were never in git:
 7. Ideas: comment threads, profiles for other wallets, notifications, a live price on cards for graduated tokens.
 8. An empty Vercel project named **`noxmint`** was created by mistake on 2026-12-15 while relinking. Delete it in the Vercel dashboard; the real project is `noxxmint`.
 
+## Rebrand to Mintcloak (2026-12-15)
+
+The visible name, logo, favicon and social preview changed. Kept on purpose:
+
+- **Domain and X:** the footer still shows noxxmint.com, the Follow on X links go to x.com/noxxmint and `og:image` points at noxxmint.com. Change them once mintcloak.com and the new X handle exist.
+- **Vercel project, GitHub repo and local folder** are still named noxxmint / noxmint.
+- **Env names:** the code reads `MINTCLOAK_*` first, then `NOXXMINT_*` and `NOXMINT_*`, so the existing Vercel env keeps working.
+- **Storage:** the watchlist moves from `noxxmint:watch` / `noxmint:watch` to `mintcloak:watch` on first save.
+- **Seeds** for sample data, sky stars and the launch preview art keep their old strings so the demo numbers and pictures stay the same.
+- **Signed metadata message** is now `Mintcloak token metadata`; client and server changed together.
+
 ## History
 
 - **2026-11-23:** Started (Codex). Devnet launch, trade, fee and graduation smoke tests with NOXTEST.
@@ -140,3 +152,4 @@ Only files that were never in git:
 - **2026-11-26/27:** Switched to **mainnet**: configs deployed with fee claimer `GgaSh5…`. SOL price chip, the mint accent across the site, two demo launches, the bubble map.
 - **2026-12-12/14** (with Codex): Rebranded to **Noxxmint**, prepared noxxmint.com, epoch RPC reads, privacy wording, X links, launch terms on the home page.
 - **2026-12-15:** Local folder deleted and restored from GitHub. Checked that the live site (noxxmint.com and noxmint.vercel.app) is built from exactly `ed5072b`: same script and stylesheet, and the page differs only in line endings. Nothing deployed was lost. GitHub has only `main`, with no other branches or PRs.
+- **2026-12-15:** Rebranded to **Mintcloak** with the keyhole coin logo.

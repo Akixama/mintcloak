@@ -74,7 +74,7 @@ export function sampleLaunches(now = Date.now()): Launch[] {
 }
 
 /**
- * Noxxmint curves (scripts/curve-preset.mjs) are single constant-product segments. 'pump' sells
+ * Mintcloak curves (scripts/curve-preset.mjs) are single constant-product segments. 'pump' sells
  * 800M of the 1B supply for 85 SOL, so market cap runs from about 26.6 SOL to 425 SOL, the sizes
  * pump.fun-style launchpads use. 'small' is the earlier 10 SOL devnet curve (4.4 to 40 SOL).
  * From the graduation threshold Q and the supply share p left for DAMM v2, the virtual SOL is

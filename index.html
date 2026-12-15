@@ -6,20 +6,25 @@
     <meta name="theme-color" content="#08080a" />
     <meta name="description" content="Launch Solana tokens on public curves with rules anyone can check. Private-balance tools are in beta." />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Noxxmint · Solana token launches" />
+    <meta property="og:title" content="Mintcloak · Solana token launches" />
     <meta property="og:description" content="Launch Solana tokens on public curves with rules anyone can check. Private-balance tools are in beta." />
-    <meta name="twitter:card" content="summary" />
-    <title>Noxxmint · Solana token launches</title>
+    <meta property="og:image" content="https://noxxmint.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://noxxmint.com/og-image.png" />
+    <title>Mintcloak · Solana token launches</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/OverusedGrotesk-VF.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="./site.css" />
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <header class="site-header" id="site-header">
-      <a class="brand" href="#/" aria-label="Noxxmint home">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M12 1.75A10.25 10.25 0 0 1 12 22.25 6.5 10.25 0 0 0 12 1.75Z" fill="currentColor"/></svg>
-        <span>Noxxmint</span>
+      <a class="brand" href="#/" aria-label="Mintcloak home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#5ad19a"/><circle cx="32" cy="32" r="23" fill="none" stroke="#08080a" stroke-opacity=".25" stroke-width="2.5"/><circle cx="32" cy="25.5" r="7.5" fill="#08080a"/><path d="M27.8 29.5h8.4l2.8 17H25Z" fill="#08080a"/></svg>
+        <span>Mintcloak</span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#/" data-nav="home">Home</a>
@@ -330,7 +335,7 @@
               </div>
               <div class="form-section">
                 <h3><span>03</span>Trading fee</h3>
-                <p class="form-hint">Charged on every curve trade. After Meteora's protocol cut, 80% goes to you and 20% to Noxxmint.</p>
+                <p class="form-hint">Charged on every curve trade. After Meteora's protocol cut, 80% goes to you and 20% to Mintcloak.</p>
                 <div class="fee-options" role="radiogroup" aria-label="Trading fee">
                   <label><input type="radio" name="fee" value="2" /><span><b>2%</b><small>Lower cost to trade</small></span></label>
                   <label><input type="radio" name="fee" value="3" checked /><span><b>3%</b><small>Balanced</small></span></label>
@@ -382,14 +387,14 @@
           <div class="wrap page-hero-inner">
             <div>
               <h1 class="page-title">What you hold.<br /><span class="serif">What only you see.</span></h1>
-              <p class="page-sub" data-mainnet="Your public balance, your encrypted Privacy Rings balance and the tokens you launched. Noxxmint never asks for a seed phrase.">Your public devnet balance, your encrypted Privacy Rings balance and the tokens you launched. Noxxmint never asks for a seed phrase.</p>
+              <p class="page-sub" data-mainnet="Your public balance, your encrypted Privacy Rings balance and the tokens you launched. Mintcloak never asks for a seed phrase.">Your public devnet balance, your encrypted Privacy Rings balance and the tokens you launched. Mintcloak never asks for a seed phrase.</p>
             </div>
             <div class="page-aside"><button type="button" class="button button-primary" id="wallet-connect-button">Connect wallet</button><small class="faint" id="wallet-status">Not connected</small></div>
           </div>
         </section>
         <section class="wrap">
           <div class="wallet-grid">
-            <div class="panel wallet-card"><span>Wallet</span><strong class="mono" style="font-size: 20px" id="wallet-address">—</strong><p id="wallet-message" data-mainnet="Connect a Solana wallet.">Connect a Solana wallet set to devnet.</p><a class="linkish" id="fees-link" href="#/fees" hidden>Noxxmint fees <span class="arrow">↗</span></a></div>
+            <div class="panel wallet-card"><span>Wallet</span><strong class="mono" style="font-size: 20px" id="wallet-address">—</strong><p id="wallet-message" data-mainnet="Connect a Solana wallet.">Connect a Solana wallet set to devnet.</p><a class="linkish" id="fees-link" href="#/fees" hidden>Mintcloak fees <span class="arrow">↗</span></a></div>
             <div class="panel wallet-card"><span>Public balance</span><strong id="wallet-balance">—</strong><p data-mainnet="SOL, readable by anyone">Devnet SOL, readable by anyone</p></div>
             <div class="panel wallet-card"><span>Private balance</span><strong id="private-balance"><span class="veil">Encrypted</span></strong><p id="privacy-status">Sign one message to open it in this browser. Keys stay in memory and are never stored.</p><button type="button" class="linkish" id="privacy-read-button">Open private balance <span class="arrow">↗</span></button></div>
           </div>
@@ -436,7 +441,7 @@
           </div>
           <div class="section port-section" id="port-holdings-wrap">
             <div class="section-head"><div><h2 class="h2xl" style="font-size: clamp(32px, 4vw, 48px)">Your tokens.</h2></div><small class="faint" id="port-holdings-note"></small></div>
-            <div class="panel"><div class="panel-body"><div class="table-scroll"><table class="trade-table port-table"><thead><tr><th>Token</th><th>Held</th><th>Value</th><th>Market cap</th><th>Progress</th></tr></thead><tbody id="port-holdings"></tbody></table></div><p class="status-line" id="port-holdings-status">Connect a wallet to see the Noxxmint tokens it holds.</p></div></div>
+            <div class="panel"><div class="panel-body"><div class="table-scroll"><table class="trade-table port-table"><thead><tr><th>Token</th><th>Held</th><th>Value</th><th>Market cap</th><th>Progress</th></tr></thead><tbody id="port-holdings"></tbody></table></div><p class="status-line" id="port-holdings-status">Connect a wallet to see the Mintcloak tokens it holds.</p></div></div>
           </div>
           <div class="section port-section" id="port-fees-wrap">
             <div class="section-head"><div><h2 class="h2xl" style="font-size: clamp(32px, 4vw, 48px)">Creator fees.</h2><p class="priv-lede">80% of each launch's trading fee, after Meteora's cut, accrues to its creator. Claim it any time.</p></div></div>
@@ -456,8 +461,8 @@
           <div class="section-head">
             <div>
               <span class="kicker">Fee claimer</span>
-              <h1 class="h2xl" style="font-size: clamp(36px, 5vw, 60px)">Noxxmint fees.</h1>
-              <p class="priv-lede">Noxxmint's 20% of every curve's trading fee after Meteora's cut, plus the fees on the locked LP positions it gets when a launch graduates. Only the configs' fee claimer wallet can claim.</p>
+              <h1 class="h2xl" style="font-size: clamp(36px, 5vw, 60px)">Mintcloak fees.</h1>
+              <p class="priv-lede">Mintcloak's 20% of every curve's trading fee after Meteora's cut, plus the fees on the locked LP positions it gets when a launch graduates. Only the configs' fee claimer wallet can claim.</p>
             </div>
             <button type="button" class="button button-quiet button-small" id="fees-refresh">Refresh</button>
           </div>
@@ -513,9 +518,9 @@
           <div class="section-head"><div><span class="kicker">04 · Questions</span><h2 class="h2xl">Plain answers.</h2></div></div>
           <div class="faq">
             <details><summary>Is this live on mainnet?</summary><p data-mainnet="Yes. Launches, trades and private balances use real SOL on Solana mainnet. Private balances are in beta, and nothing here has had an independent security review yet, so start small.">No. Every launch and trade here is on Solana devnet, with test SOL that has no value. Mainnet waits for wallet testing and a security review.</p></details>
-            <details><summary>Who gets the trading fee?</summary><p>You pick 2%, 3% or 4% at launch and it can't change. Meteora takes its protocol portion first. Of the rest, 80% goes to the creator and 20% to Noxxmint. The first test token, NOXTEST, was launched on an older 30/70 config and still shows that split.</p></details>
-            <details><summary>What happens at graduation?</summary><p>When 85 SOL has gone into the curve (a 425 SOL market cap), the pool migrates to Meteora DAMM v2 and the liquidity is permanently locked. Curve trading on Noxxmint closes for that token.</p></details>
-            <details><summary>Does Noxxmint hold my funds or keys?</summary><p>No. Your wallet signs every transaction. Noxxmint hosts token pictures and metadata, and reads the chain to show the market.</p></details>
+            <details><summary>Who gets the trading fee?</summary><p>You pick 2%, 3% or 4% at launch and it can't change. Meteora takes its protocol portion first. Of the rest, 80% goes to the creator and 20% to Mintcloak. The first test token, NOXTEST, was launched on an older 30/70 config and still shows that split.</p></details>
+            <details><summary>What happens at graduation?</summary><p>When 85 SOL has gone into the curve (a 425 SOL market cap), the pool migrates to Meteora DAMM v2 and the liquidity is permanently locked. Curve trading on Mintcloak closes for that token.</p></details>
+            <details><summary>Does Mintcloak hold my funds or keys?</summary><p>No. Your wallet signs every transaction. Mintcloak hosts token pictures and metadata, and reads the chain to show the market.</p></details>
             <details><summary>What do Privacy Rings hide?</summary><p>The amount in your Privacy Rings balance and the amounts you send privately. Wallet addresses, deposits, withdrawals and curve trades stay public.</p></details>
             <details><summary>Why are some launches marked Sample?</summary><p data-mainnet="Until real launches fill the market, two demo launches show how it works. They are tagged Sample, made up, never link to the chain and can't be traded. They disappear once four real launches exist.">While devnet is quiet, the market shows made-up launches so you can see how it works. They are tagged Sample, never link to the chain and can't be traded.</p></details>
           </div>
@@ -526,8 +531,8 @@
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <div>
-          <a class="brand" href="#/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="1.5"/><path d="M12 1.75A10.25 10.25 0 0 1 12 22.25 6.5 10.25 0 0 0 12 1.75Z" fill="currentColor"/></svg><span>Noxxmint</span></a>
-          <p>Launch openly. Shield your balance. Non-custodial: your wallet signs every transaction and Noxxmint never holds funds.</p>
+          <a class="brand" href="#/"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#5ad19a"/><circle cx="32" cy="32" r="23" fill="none" stroke="#08080a" stroke-opacity=".25" stroke-width="2.5"/><circle cx="32" cy="25.5" r="7.5" fill="#08080a"/><path d="M27.8 29.5h8.4l2.8 17H25Z" fill="#08080a"/></svg><span>Mintcloak</span></a>
+          <p>Launch openly. Shield your balance. Non-custodial: your wallet signs every transaction and Mintcloak never holds funds.</p>
           <a class="section-link" href="https://x.com/noxxmint" target="_blank" rel="noopener noreferrer">Follow on X <span class="arrow" aria-hidden="true">↗</span></a>
         </div>
         <div><h4>Product</h4><ul><li><a href="#/discover">Discover</a></li><li><a href="#/launch">Launch</a></li><li><a href="#/portfolio">Portfolio</a></li></ul></div>

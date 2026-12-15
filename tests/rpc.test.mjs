@@ -7,18 +7,18 @@ test('launch RPC forwards epoch reads and preserves the method allowlist', async
   const source = await readFile(new URL('../api/rpc.ts', import.meta.url), 'utf8');
   const { default: handler } = await import('data:text/javascript;base64,' + Buffer.from(stripTypeScriptTypes(source)).toString('base64'));
   const previousFetch = globalThis.fetch;
-  const previousNetwork = process.env.NOXXMINT_NETWORK;
+  const previousNetwork = process.env.MINTCLOAK_NETWORK;
   const previousUrl = process.env.HELIUS_MAINNET_RPC_URL;
   const forwarded = [];
-  process.env.NOXXMINT_NETWORK = 'mainnet';
+  process.env.MINTCLOAK_NETWORK = 'mainnet';
   process.env.HELIUS_MAINNET_RPC_URL = 'https://rpc.example.test';
   globalThis.fetch = async (url, options) => {
     assert.equal(url, 'https://rpc.example.test');
     forwarded.push(JSON.parse(options.body));
     return Response.json({ jsonrpc: '2.0', id: 1, result: { epoch: 1 } });
   };
-  const request = (body) => new Request('https://noxxmint.com/api/rpc', {
-    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://noxxmint.com' }, body: JSON.stringify(body),
+  const request = (body) => new Request('https://mintcloak.com/api/rpc', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://mintcloak.com' }, body: JSON.stringify(body),
   });
   try {
     const epoch = { jsonrpc: '2.0', id: 1, method: 'getEpochInfo', params: [{ commitment: 'confirmed' }] };
@@ -40,7 +40,7 @@ test('launch RPC forwards epoch reads and preserves the method allowlist', async
     assert.equal(forwarded.length, 2);
   } finally {
     globalThis.fetch = previousFetch;
-    for (const [key, value] of [['NOXXMINT_NETWORK', previousNetwork], ['HELIUS_MAINNET_RPC_URL', previousUrl]]) {
+    for (const [key, value] of [['MINTCLOAK_NETWORK', previousNetwork], ['HELIUS_MAINNET_RPC_URL', previousUrl]]) {
       if (value === undefined) delete process.env[key]; else process.env[key] = value;
     }
   }

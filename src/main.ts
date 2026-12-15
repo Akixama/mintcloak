@@ -34,10 +34,10 @@ const visibleSamples = () => (IS_MAINNET && chainPools.length >= 4 ? [] : sample
 let marketState: 'loading' | 'ready' | 'error' = 'loading';
 let marketFilter: 'all' | 'new' | 'live' | 'soon' | 'graduated' | 'watch' = 'all';
 /** Watchlist is a per-browser convenience, so it lives in localStorage. */
-const watchlist = new Set<string>((() => { try { return JSON.parse(localStorage.getItem('noxxmint:watch') || localStorage.getItem('noxmint:watch') || '[]') as string[]; } catch { return []; } })());
+const watchlist = new Set<string>((() => { try { return JSON.parse(localStorage.getItem('mintcloak:watch') || localStorage.getItem('noxxmint:watch') || localStorage.getItem('noxmint:watch') || '[]') as string[]; } catch { return []; } })());
 function toggleWatch(mint: string) {
   if (watchlist.has(mint)) watchlist.delete(mint); else watchlist.add(mint);
-  try { localStorage.setItem('noxxmint:watch', JSON.stringify([...watchlist])); } catch { /* storage unavailable */ }
+  try { localStorage.setItem('mintcloak:watch', JSON.stringify([...watchlist])); } catch { /* storage unavailable */ }
 }
 const aboutToGraduate = (l: Launch) => !l.migrated && l.progress >= 0.7;
 let selected: Launch | null = null;
@@ -117,8 +117,8 @@ function realLaunches(): Launch[] {
       image: pool.mint === NOXTEST_MINT ? '/devnet-test/mark.svg' : meta?.image,
       links: meta ? { website: meta.website, twitter: meta.twitter, telegram: meta.telegram } : undefined,
       description: meta?.description ? meta.description : pool.mint === NOXTEST_MINT
-        ? "Noxxmint's first devnet launch. It ran the whole path: launch, buys and sells, fee claims and graduation."
-        : `Launched on Noxxmint with a fixed ${pool.fee}% trading fee.`,
+        ? "Mintcloak's first devnet launch. It ran the whole path: launch, buys and sells, fee claims and graduation."
+        : `Launched on Mintcloak with a fixed ${pool.fee}% trading fee.`,
     };
   });
 }
@@ -482,14 +482,14 @@ function renderToken(mint: string) {
   if (!l) {
     $('trade-title').textContent = marketState === 'loading' ? 'Loading…' : 'Launch not found';
     $('token-meta').replaceChildren();
-    $('token-desc').textContent = marketState === 'loading' ? `Reading ${NET}.` : 'This mint is not a verified Noxxmint launch.';
+    $('token-desc').textContent = marketState === 'loading' ? `Reading ${NET}.` : 'This mint is not a verified Mintcloak launch.';
     return;
   }
   const tokenChanged = selected?.mint !== l.mint;
   if (tokenChanged) { clearTradeQuote(); $<HTMLInputElement>('trade-amount').value = ''; }
   selected = l;
   if (!l.sample) watchLive(l.mint);
-  document.title = `${l.name} ($${l.symbol}) · Noxxmint`;
+  document.title = `${l.name} ($${l.symbol}) · Mintcloak`;
   $('token-art').innerHTML = artSquare(l.mint, l.image);
   $('trade-title').textContent = l.name;
   $('tk-symbol').textContent = `${l.symbol}`;
@@ -578,7 +578,7 @@ function renderToken(mint: string) {
   $('proof-mint').textContent = l.sample ? 'Sample' : l.mint;
   $('proof-creator').textContent = l.sample ? 'Sample' : l.creator;
   $('proof-config').textContent = l.sample ? 'Sample' : l.config;
-  $('proof-fee').textContent = `${l.fee}% fixed · ${l.creatorFeeShare}% creator / ${100 - l.creatorFeeShare}% Noxxmint after Meteora's cut`;
+  $('proof-fee').textContent = `${l.fee}% fixed · ${l.creatorFeeShare}% creator / ${100 - l.creatorFeeShare}% Mintcloak after Meteora's cut`;
   $('proof-progress').textContent = l.migrated ? 'Reached · migrated to DAMM v2' : `${Math.round(l.progress * 100)}% of the ${graduationSol(l.curve)} SOL threshold`;
 
   renderBubbles(l);
@@ -645,7 +645,7 @@ const TOKEN_PROGRAM = 'TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA';
 let portfolio: { owner: string; tokens: Map<string, number>; fees: Record<string, { unclaimedSol: number; claimedSol: number }>; at: number } | null = null;
 let portfolioLoading = '';
 
-/** Public Noxxmint token balances and creator fees for the connected wallet. */
+/** Public Mintcloak token balances and creator fees for the connected wallet. */
 async function loadPortfolio(owner: string) {
   if (portfolioLoading === owner) return;
   portfolioLoading = owner;
@@ -673,7 +673,7 @@ function renderPortfolio() {
   const mine = owner ? launches.filter((l) => l.creator === owner) : [];
   $('my-grid').replaceChildren(...mine.map(card));
   $('my-empty').hidden = mine.length > 0;
-  $('my-empty-text').textContent = owner ? 'This wallet hasn\'t launched a token on Noxxmint yet.' : 'Connect a wallet to see the tokens you launched.';
+  $('my-empty-text').textContent = owner ? 'This wallet hasn\'t launched a token on Mintcloak yet.' : 'Connect a wallet to see the tokens you launched.';
   if (owner && (!portfolio || portfolio.owner !== owner || Date.now() - portfolio.at > 30_000)) void loadPortfolio(owner);
   const data = portfolio && portfolio.owner === owner ? portfolio : null;
 
@@ -684,7 +684,7 @@ function renderPortfolio() {
     const value = qty * (spotMcap(l) / SUPPLY);
     return `<tr><td><a href="#/token/${encodeURIComponent(l.mint)}"><b>${escapeHtml(l.symbol)}</b></a> <span class="faint">${escapeHtml(l.name)}</span></td><td>${amount(qty)}</td><td>${money(value)}</td><td>${money(spotMcap(l))}</td><td>${l.migrated ? 'Graduated' : `${Math.round(l.progress * 100)}%`}</td></tr>`;
   }).join('');
-  $('port-holdings-status').textContent = !owner ? 'Connect a wallet to see the Noxxmint tokens it holds.' : !data ? `Reading ${NET}…` : held.length ? 'Public balances. Move any of them into your private balance below the wallet cards.' : 'This wallet holds no Noxxmint tokens publicly.';
+  $('port-holdings-status').textContent = !owner ? 'Connect a wallet to see the Mintcloak tokens it holds.' : !data ? `Reading ${NET}…` : held.length ? 'Public balances. Move any of them into your private balance below the wallet cards.' : 'This wallet holds no Mintcloak tokens publicly.';
   $('port-holdings-note').textContent = data ? `Updated ${ago(data.at)}` : '';
 
   // Creator fees
@@ -756,7 +756,7 @@ function route() {
     const active = document.querySelector<HTMLElement>(`[data-page="${name}"]`);
     active?.classList.remove('page'); void active?.offsetWidth; active?.classList.add('page');
     currentPage = key;
-    if (name !== 'token') document.title = 'Noxxmint · Launch openly. Hold unseen.';
+    if (name !== 'token') document.title = 'Mintcloak · Launch openly. Shield your balance.';
   }
   render();
 }
@@ -1023,7 +1023,7 @@ async function hostMetadata(provider: { signMessage?: (message: Uint8Array, disp
   const telegram = $<HTMLInputElement>('token-telegram').value.trim();
   const details = { name, symbol, description, website, twitter, telegram, imageHash };
   const timestamp = Date.now();
-  const message = `Noxxmint token metadata\n${timestamp}\n${await hash(JSON.stringify(details))}`;
+  const message = `Mintcloak token metadata\n${timestamp}\n${await hash(JSON.stringify(details))}`;
   const signed = await provider.signMessage(new TextEncoder().encode(message), 'utf8');
   const signature = signed instanceof Uint8Array ? signed : signed.signature;
   if (!(signature instanceof Uint8Array) || signature.length !== 64) throw new Error('Wallet returned an invalid message signature.');
@@ -1073,7 +1073,7 @@ $('deploy-button').addEventListener('click', async () => {
   } finally { button.disabled = false; }
 });
 
-// ---------- Noxxmint fee claimer ----------
+// ---------- Mintcloak fee claimer ----------
 
 type FeeScan = Awaited<ReturnType<typeof import('./partner-fees.mjs')['scanPartnerFees']>>;
 let feeScan: { claimer: string; scan: FeeScan; at: number } | null = null;
@@ -1114,7 +1114,7 @@ function renderFees() {
   $('fees-rows').innerHTML = [
     ...curve.map((c) => `<tr><td>${name(c.mint)}</td><td class="faint">Curve${c.migrated ? ' · graduated' : ''}</td><td>${fmt(c.sol, 6)} SOL</td><td>${fmt(c.claimedSol, 6)} SOL</td><td>${fmt(c.totalSol, 6)} SOL</td></tr>`),
     ...lp.map((p) => `<tr><td>${name(p.mint)}</td><td class="faint">Locked LP</td><td>${fmt(p.sol, 6)} SOL${p.tokens > 0 ? ` + ${amount(p.tokens)}` : ''}</td><td class="faint">—</td><td class="faint">—</td></tr>`),
-  ].join('') || '<tr><td colspan="5" class="faint">No Noxxmint pools under configs this wallet claims for.</td></tr>';
+  ].join('') || '<tr><td colspan="5" class="faint">No Mintcloak pools under configs this wallet claims for.</td></tr>';
   const claimable = curve.some((c) => c.sol > 0) || lp.some((p) => p.sol > 0 || p.tokens > 0);
   $<HTMLButtonElement>('fees-claim-all').disabled = !isClaimer || !claimable;
   $('fees-status').textContent = `Read from ${NET} ${ago(feeScan.at)}.${!isClaimer ? ' Connect the fee claimer wallet to claim.' : claimable ? ' Claim all asks your wallet to sign one transaction per pool or position.' : ' Nothing to claim right now.'}`;
@@ -1148,7 +1148,7 @@ $('fees-claim-all').addEventListener('click', async () => {
       if (confirmation.value.err) throw new Error(`${claims[i].label} failed: ${JSON.stringify(confirmation.value.err)}`);
       done++; sol += claims[i].sol;
     }
-    toast(`<span class="radar"></span><span>Claimed ${fmt(sol, 4)} SOL in Noxxmint fees</span>`);
+    toast(`<span class="radar"></span><span>Claimed ${fmt(sol, 4)} SOL in Mintcloak fees</span>`);
     feeScan = null;
     renderFees();
     status.textContent = `Claimed ${done} of ${claims.length}. Refreshing…`;
@@ -1334,7 +1334,7 @@ function lockPrivate() {
   $('privacy-read-button').hidden = false;
 }
 $('priv-lock').addEventListener('click', lockPrivate);
-addEventListener('noxxmint:wallet', () => { if (priv && connectedWallet && connectedWallet !== priv.owner) lockPrivate(); });
+addEventListener('mintcloak:wallet', () => { if (priv && connectedWallet && connectedWallet !== priv.owner) lockPrivate(); });
 
 document.querySelectorAll('input[name="priv-action"]').forEach((el) => el.addEventListener('input', () => { $<HTMLInputElement>('priv-amount').value = ''; $('priv-status').textContent = ''; renderPrivate(); }));
 $('priv-asset').addEventListener('change', () => {
@@ -1432,7 +1432,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) =
   document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((b) => { b.classList.toggle('active', b === button); b.setAttribute('aria-pressed', String(b === button)); });
   renderDiscover();
 }));
-addEventListener('noxxmint:wallet', () => { if (currentPage.startsWith('portfolio')) renderPortfolio(); if (currentPage.startsWith('fees')) renderFees(); });
+addEventListener('mintcloak:wallet', () => { if (currentPage.startsWith('portfolio')) renderPortfolio(); if (currentPage.startsWith('fees')) renderFees(); });
 addEventListener('hashchange', route);
 initLaunchForm();
 initWallet(rpcUrl);

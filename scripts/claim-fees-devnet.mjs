@@ -1,4 +1,4 @@
-// Sweep Noxxmint's fee share on devnet with the fee claimer key: the partner share of every curve's
+// Sweep Mintcloak's fee share on devnet with the fee claimer key: the partner share of every curve's
 // trading fees and the fees on the fee claimer's locked DAMM v2 LP positions.
 // Reads and prints by default; add --execute to simulate, sign and send each claim.
 import { readFile } from 'node:fs/promises';

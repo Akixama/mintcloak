@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const rpcUrl = process.env.SOLANA_RPC_URL || 'https://api.devnet.solana.com';
-const metadataUri = process.env.NOXXMINT_SMOKE_METADATA_URI ?? process.env.NOXMINT_SMOKE_METADATA_URI;
+const metadataUri = process.env.MINTCLOAK_SMOKE_METADATA_URI ?? process.env.NOXXMINT_SMOKE_METADATA_URI ?? process.env.NOXMINT_SMOKE_METADATA_URI;
 const execute = process.argv.includes('--execute');
 const configPath = join(root, 'public', 'devnet-configs.json');
 const operatorPath = join(root, '.local', 'devnet-operator.json');
@@ -15,7 +15,7 @@ const quoteMint = new PublicKey('So11111111111111111111111111111111111111112');
 const devnetGenesis = 'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG';
 
 async function readMetadata(uri) {
-  if (!uri || new URL(uri).protocol !== 'https:') throw new Error('Set NOXXMINT_SMOKE_METADATA_URI to a public HTTPS metadata JSON URL.');
+  if (!uri || new URL(uri).protocol !== 'https:') throw new Error('Set MINTCLOAK_SMOKE_METADATA_URI to a public HTTPS metadata JSON URL.');
   const response = await fetch(uri, { signal: AbortSignal.timeout(15_000) });
   if (!response.ok) throw new Error(`Metadata URL returned ${response.status}.`);
   const metadata = await response.json();

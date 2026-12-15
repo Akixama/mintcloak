@@ -52,7 +52,7 @@ const loadWasm = () => (wasmReady ??= hasWasmSimd()
 
 /**
  * Opens a private balance for one browser session. The wallet signs a fixed derivation message once;
- * the derived keys live in memory until close() and are never stored or sent to Noxxmint.
+ * the derived keys live in memory until close() and are never stored or sent to Mintcloak.
  */
 export async function openPrivateSession(provider: MessageSigner, rpcUrl: string, gatewayUrl: string) {
   const owner = provider.publicKey.toBase58() as Address;
