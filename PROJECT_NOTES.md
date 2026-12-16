@@ -13,8 +13,8 @@ Everything known about the project as of 2026-12-15, written after the local fol
 
 | What | Where |
 |---|---|
-| Site | https://noxxmint.com (custom domain; was being connected on 2026-12-12) and https://noxmint.vercel.app |
-| X | https://x.com/noxxmint |
+| Site | https://mintcloak.vercel.app (added 2026-12-16 to preview the brand before buying a domain). The old addresses https://noxxmint.com and https://noxmint.vercel.app still serve the same site. |
+| X | https://x.com/mintcloak |
 | Code | https://github.com/Akixama/mintcloak (**public** on GitHub as of 2026-12-15; renamed twice, old URLs redirect), branch `main`, gh account `Akixama` |
 | Vercel | project **`mintcloak`** (`prj_8vY0ZWIdAXFKFgz25Zg3CLK3auKo`), team `akixamas-projects`, CLI user `akixama` (log in from your own terminal: the Claude app's shell keeps a separate, older login) |
 | Local copy | `C:\Users\hp\Desktop\mintcloak` (recreated 2026-12-15, renamed from `noxmint` the same day) |
@@ -137,7 +137,7 @@ Only files that were never in git:
 The visible name, logo, favicon and social preview changed. Status:
 
 - **Done:** GitHub repo renamed to `Akixama/mintcloak`, local folder renamed, seeds and storage keys renamed (old watchlists aren't carried over), every visible name changed.
-- **Waiting on the domain and X handle:** the footer domain, the Follow on X links and `og:image` still use the old addresses until mintcloak.com and the new handle exist.
+- **X and links:** the Follow on X links go to x.com/mintcloak; the footer and `og:image` use mintcloak.vercel.app until a domain is bought.
 - **Vercel:** project renamed to `mintcloak`, `MINTCLOAK_NETWORK=mainnet` added, the empty `noxmint` project deleted, and the old env fallbacks removed from the code.
 - **Signed metadata message** is now `Mintcloak token metadata`; client and server changed together.
 

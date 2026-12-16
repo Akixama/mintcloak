@@ -2,6 +2,8 @@
 
 **Launch openly. Shield your balance.**
 
+Site: **https://mintcloak.vercel.app** · X: **https://x.com/mintcloak**
+
 Mintcloak is a Solana token launchpad, like pump.fun, with one difference: once you own a token, you can keep your balance encrypted.
 
 ## How a launch works
